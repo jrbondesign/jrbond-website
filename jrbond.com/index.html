@@ -14160,12 +14160,30 @@
           }
           return null;
         }
+        function resolveHref(href) {
+          if (!href) return href;
+          if (/^(https?:|mailto:|tel:|#)/i.test(href)) return href;
+          var hash = "";
+          var hashIdx = href.indexOf("#");
+          if (hashIdx >= 0) {
+            hash = href.slice(hashIdx);
+            href = href.slice(0, hashIdx);
+          }
+          if (!href || /\.html$/i.test(href) || href.slice(-1) === "/") {
+            return href + hash;
+          }
+          var cleaned = href.replace(/^\.\//, "");
+          if (cleaned.indexOf(".") === -1) {
+            return (href.charAt(0) === "/" ? href : cleaned) + ".html" + hash;
+          }
+          return href + hash;
+        }
         function linkCard(card) {
           var image = card.querySelector('[data-framer-name="Image"]');
           if (!image) return false;
           var source = primaryLink(card);
           if (!source) return false;
-          var href = source.getAttribute("href");
+          var href = resolveHref(source.getAttribute("href"));
           var titleEl = card.querySelector("h4");
           var title = titleEl
             ? titleEl.textContent.replace(/\s+/g, " ").trim()
