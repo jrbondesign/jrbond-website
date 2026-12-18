@@ -143,10 +143,11 @@
       .wrap {
         max-width: 1200px;
         margin: 0 auto;
-        padding: 0 40px;
+        padding-inline: 40px;
       }
-      .hero {
-        padding: 196px 0 28px;
+      .hero.wrap {
+        padding-top: 196px;
+        padding-bottom: 48px;
       }
       .eyebrow {
         margin: 0 0 18px;
@@ -173,8 +174,9 @@
         line-height: 1.45;
         color: var(--muted);
       }
-      section {
-        padding: 72px 0 16px;
+      section.wrap {
+        padding-top: 96px;
+        padding-bottom: 32px;
       }
       .section-head {
         margin-bottom: 36px;
@@ -239,6 +241,40 @@
         min-height: 44px;
         font-size: 15px;
         padding: 10px 18px;
+      }
+      .frame-link {
+        display: block;
+        min-width: 0;
+        color: inherit;
+        text-decoration: none;
+        border-radius: 18px;
+      }
+      .frame-link:focus {
+        outline: none;
+      }
+      .frame-link:focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 4px;
+      }
+      .frame-link .browser,
+      .frame-link .phone,
+      .frame-link .shot {
+        transition: border-color 0.15s ease;
+      }
+      .frame-link img {
+        transition: filter 0.15s ease;
+      }
+      .frame-link:hover .browser,
+      .frame-link:hover .phone,
+      .frame-link:hover .shot,
+      .frame-link:focus-visible .browser,
+      .frame-link:focus-visible .phone,
+      .frame-link:focus-visible .shot {
+        border-color: #8d8d8d;
+      }
+      .frame-link:hover img,
+      .frame-link:focus-visible img {
+        filter: brightness(1.06);
       }
       .stages {
         display: flex;
@@ -354,7 +390,8 @@
       .footer {
         margin-top: 72px;
         border-top: 1px solid var(--border);
-        padding: 80px 0 48px;
+        padding-top: 80px;
+        padding-bottom: 48px;
       }
       .footer-grid {
         display: flex;
@@ -425,10 +462,19 @@
           font-size: 16px;
         }
         .wrap {
-          padding: 0 20px;
+          padding-inline: 20px;
         }
-        .hero {
+        .hero.wrap {
           padding-top: 168px;
+          padding-bottom: 32px;
+        }
+        section.wrap {
+          padding-top: 72px;
+          padding-bottom: 24px;
+        }
+        .footer.wrap {
+          padding-top: 64px;
+          padding-bottom: 48px;
         }
         h1 {
           font-size: 40px;
@@ -512,58 +558,66 @@
             <div>
               <p class="stage-label">Marketing site</p>
               <div class="pair">
-                <div class="browser">
-                  <div class="browser-bar" aria-hidden="true">
-                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                    <span class="url">pemly.app</span>
+                <a class="frame-link" href="https://pemly.app" target="_blank" rel="noopener">
+                  <div class="browser">
+                    <div class="browser-bar" aria-hidden="true">
+                      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                      <span class="url">pemly.app</span>
+                    </div>
+                    <img
+                      src="/images/websites/pemly-marketing-desktop.webp"
+                      width="1440"
+                      height="900"
+                      alt="Pemly marketing site on desktop: keep your crew, office, and customers in the loop on every job."
+                      decoding="async"
+                    />
                   </div>
-                  <img
-                    src="/images/websites/pemly-marketing-desktop.webp"
-                    width="1440"
-                    height="900"
-                    alt="Pemly marketing site on desktop: keep your crew, office, and customers in the loop on every job."
-                    decoding="async"
-                  />
-                </div>
-                <div class="phone">
-                  <img
-                    src="/images/websites/pemly-marketing-mobile.webp"
-                    width="390"
-                    height="844"
-                    alt="Pemly marketing site on a phone, with the same headline and early access form."
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                </a>
+                <a class="frame-link" href="https://pemly.app" target="_blank" rel="noopener">
+                  <div class="phone">
+                    <img
+                      src="/images/websites/pemly-marketing-mobile.webp"
+                      width="390"
+                      height="844"
+                      alt="Pemly marketing site on a phone, with the same headline and early access form."
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </a>
               </div>
             </div>
             <div>
               <p class="stage-label">App workspace</p>
               <div class="pair">
-                <div class="browser">
-                  <div class="browser-bar" aria-hidden="true">
-                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                    <span class="url">pemly.app/app</span>
+                <a class="frame-link" href="https://pemly.app" target="_blank" rel="noopener">
+                  <div class="browser">
+                    <div class="browser-bar" aria-hidden="true">
+                      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                      <span class="url">pemly.app/app</span>
+                    </div>
+                    <img
+                      src="/images/websites/pemly-app-desktop.png"
+                      width="1440"
+                      height="900"
+                      alt="Pemly app workspace on desktop: Sunset Pools job channel on the Customer tab, with the message thread and the opt-in banner."
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
-                  <img
-                    src="/images/websites/pemly-app-desktop.png"
-                    width="1440"
-                    height="900"
-                    alt="Pemly app workspace on desktop: Sunset Pools job channel on the Customer tab, with the message thread and the opt-in banner."
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="phone">
-                  <img
-                    src="/images/websites/pemly-app-mobile.png"
-                    width="390"
-                    height="844"
-                    alt="Pemly app on a phone: the Martinez pool renovation job channel, with Crew, Customer, and AI tabs and a Pemly Assistant summary."
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+                </a>
+                <a class="frame-link" href="https://pemly.app" target="_blank" rel="noopener">
+                  <div class="phone">
+                    <img
+                      src="/images/websites/pemly-app-mobile.png"
+                      width="390"
+                      height="844"
+                      alt="Pemly app on a phone: the Martinez pool renovation job channel, with Crew, Customer, and AI tabs and a Pemly Assistant summary."
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </a>
               </div>
             </div>
           </div>
@@ -581,16 +635,20 @@
 
         <article class="feature">
           <div class="pair">
-            <div class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="url">localsenioradvisor.com</span>
+            <a class="frame-link" href="https://localsenioradvisor.com" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="url">localsenioradvisor.com</span>
+                </div>
+                <img src="/images/websites/local-senior-advisor-desktop.webp" width="1440" height="900" alt="Local Senior Advisor homepage: find the right senior living community with local experts." loading="lazy" decoding="async" />
               </div>
-              <img src="/images/websites/local-senior-advisor-desktop.webp" width="1440" height="900" alt="Local Senior Advisor homepage: find the right senior living community with local experts." loading="lazy" decoding="async" />
-            </div>
-            <div class="phone">
-              <img src="/images/websites/local-senior-advisor-mobile.webp" width="390" height="844" alt="Local Senior Advisor on a phone, with a zip code field and Get Started." loading="lazy" decoding="async" />
-            </div>
+            </a>
+            <a class="frame-link" href="https://localsenioradvisor.com" target="_blank" rel="noopener">
+              <div class="phone">
+                <img src="/images/websites/local-senior-advisor-mobile.webp" width="390" height="844" alt="Local Senior Advisor on a phone, with a zip code field and Get Started." loading="lazy" decoding="async" />
+              </div>
+            </a>
           </div>
           <div class="copy">
             <h3>Local Senior Advisor</h3>
@@ -602,16 +660,20 @@
 
         <article class="feature">
           <div class="pair">
-            <div class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="url">wardsignup.com</span>
+            <a class="frame-link" href="https://wardsignup.com" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="url">wardsignup.com</span>
+                </div>
+                <img src="/images/websites/wardsignup-desktop.webp" width="1440" height="900" alt="Ward Signup homepage: simple scheduling for your ward, with no member login." loading="lazy" decoding="async" />
               </div>
-              <img src="/images/websites/wardsignup-desktop.webp" width="1440" height="900" alt="Ward Signup homepage: simple scheduling for your ward, with no member login." loading="lazy" decoding="async" />
-            </div>
-            <div class="phone">
-              <img src="/images/websites/wardsignup-mobile.webp" width="390" height="844" alt="Ward Signup on a phone, with Get Started and common use cases." loading="lazy" decoding="async" />
-            </div>
+            </a>
+            <a class="frame-link" href="https://wardsignup.com" target="_blank" rel="noopener">
+              <div class="phone">
+                <img src="/images/websites/wardsignup-mobile.webp" width="390" height="844" alt="Ward Signup on a phone, with Get Started and common use cases." loading="lazy" decoding="async" />
+              </div>
+            </a>
           </div>
           <div class="copy">
             <h3>Ward Signup</h3>
@@ -623,16 +685,20 @@
 
         <article class="feature">
           <div class="pair">
-            <div class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="url">recoverypathcoaching.com</span>
+            <a class="frame-link" href="https://recoverypathcoaching.com" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="url">recoverypathcoaching.com</span>
+                </div>
+                <img src="/images/websites/recovery-path-coaching-desktop.webp" width="1440" height="900" alt="Recovery Path Coaching homepage: a steady walking partner on the recovery path." loading="lazy" decoding="async" />
               </div>
-              <img src="/images/websites/recovery-path-coaching-desktop.webp" width="1440" height="900" alt="Recovery Path Coaching homepage: a steady walking partner on the recovery path." loading="lazy" decoding="async" />
-            </div>
-            <div class="phone">
-              <img src="/images/websites/recovery-path-coaching-mobile.webp" width="390" height="844" alt="Recovery Path Coaching on a phone, opening with a portrait and the same headline." loading="lazy" decoding="async" />
-            </div>
+            </a>
+            <a class="frame-link" href="https://recoverypathcoaching.com" target="_blank" rel="noopener">
+              <div class="phone">
+                <img src="/images/websites/recovery-path-coaching-mobile.webp" width="390" height="844" alt="Recovery Path Coaching on a phone, opening with a portrait and the same headline." loading="lazy" decoding="async" />
+              </div>
+            </a>
           </div>
           <div class="copy">
             <h3>Recovery Path Coaching</h3>
@@ -644,16 +710,20 @@
 
         <article class="feature">
           <div class="pair">
-            <div class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="url">blindideas.com</span>
+            <a class="frame-link" href="https://blindideas.com" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="url">blindideas.com</span>
+                </div>
+                <img src="/images/websites/blind-ideas-desktop.webp" width="1440" height="900" alt="Blind Ideas homepage: quality interior finishes for multifamily and commercial spaces." loading="lazy" decoding="async" />
               </div>
-              <img src="/images/websites/blind-ideas-desktop.webp" width="1440" height="900" alt="Blind Ideas homepage: quality interior finishes for multifamily and commercial spaces." loading="lazy" decoding="async" />
-            </div>
-            <div class="phone">
-              <img src="/images/websites/blind-ideas-mobile.webp" width="390" height="844" alt="Blind Ideas on a phone, with the same headline and Contact Our Team." loading="lazy" decoding="async" />
-            </div>
+            </a>
+            <a class="frame-link" href="https://blindideas.com" target="_blank" rel="noopener">
+              <div class="phone">
+                <img src="/images/websites/blind-ideas-mobile.webp" width="390" height="844" alt="Blind Ideas on a phone, with the same headline and Contact Our Team." loading="lazy" decoding="async" />
+              </div>
+            </a>
           </div>
           <div class="copy">
             <h3>Blind Ideas</h3>
@@ -665,16 +735,20 @@
 
         <article class="feature">
           <div class="pair">
-            <div class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="url">pusheachothertothetop.com</span>
+            <a class="frame-link" href="https://pusheachothertothetop.com" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="url">pusheachothertothetop.com</span>
+                </div>
+                <img src="/images/websites/push-each-other-desktop.webp" width="1440" height="900" alt="Push Each Other to the Top podcast homepage, with Start Listening and the show art." loading="lazy" decoding="async" />
               </div>
-              <img src="/images/websites/push-each-other-desktop.webp" width="1440" height="900" alt="Push Each Other to the Top podcast homepage, with Start Listening and the show art." loading="lazy" decoding="async" />
-            </div>
-            <div class="phone">
-              <img src="/images/websites/push-each-other-mobile.webp" width="390" height="844" alt="Push Each Other to the Top on a phone, with the episode description and Start Listening." loading="lazy" decoding="async" />
-            </div>
+            </a>
+            <a class="frame-link" href="https://pusheachothertothetop.com" target="_blank" rel="noopener">
+              <div class="phone">
+                <img src="/images/websites/push-each-other-mobile.webp" width="390" height="844" alt="Push Each Other to the Top on a phone, with the episode description and Start Listening." loading="lazy" decoding="async" />
+              </div>
+            </a>
           </div>
           <div class="copy">
             <h3>Push Each Other to the Top</h3>
@@ -686,16 +760,20 @@
 
         <article class="feature">
           <div class="pair">
-            <div class="browser">
-              <div class="browser-bar" aria-hidden="true">
-                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                <span class="url">swiftarizona.com</span>
+            <a class="frame-link" href="https://swiftarizona.com" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                  <span class="url">swiftarizona.com</span>
+                </div>
+                <img src="/images/websites/swift-arizona-desktop.webp" width="1440" height="900" alt="Swift Arizona homepage: a luxury pool and outdoor living space." loading="lazy" decoding="async" />
               </div>
-              <img src="/images/websites/swift-arizona-desktop.webp" width="1440" height="900" alt="Swift Arizona homepage: a luxury pool and outdoor living space." loading="lazy" decoding="async" />
-            </div>
-            <div class="phone">
-              <img src="/images/websites/swift-arizona-mobile.webp" width="390" height="844" alt="Swift Arizona on a phone, with the pool, the menu, and We bring your vision to life." loading="lazy" decoding="async" />
-            </div>
+            </a>
+            <a class="frame-link" href="https://swiftarizona.com" target="_blank" rel="noopener">
+              <div class="phone">
+                <img src="/images/websites/swift-arizona-mobile.webp" width="390" height="844" alt="Swift Arizona on a phone, with the pool, the menu, and We bring your vision to life." loading="lazy" decoding="async" />
+              </div>
+            </a>
           </div>
           <div class="copy">
             <h3>Swift Arizona</h3>
@@ -716,25 +794,31 @@
         </div>
         <div class="more-grid">
           <article class="more">
-            <div class="shot">
-              <img src="/images/websites/caremanagers-swfl-desktop.webp" width="1440" height="900" alt="CareManagers of SWFL homepage: stay comfortably in your home." loading="lazy" decoding="async" />
-            </div>
+            <a class="frame-link" href="https://caremanagersswfl.com" target="_blank" rel="noopener">
+              <div class="shot">
+                <img src="/images/websites/caremanagers-swfl-desktop.webp" width="1440" height="900" alt="CareManagers of SWFL homepage: stay comfortably in your home." loading="lazy" decoding="async" />
+              </div>
+            </a>
             <h3>CareManagers of SWFL</h3>
             <p>Care management that helps seniors stay safely at home.</p>
             <a class="visit" href="https://caremanagersswfl.com" target="_blank" rel="noopener">Visit live site</a>
           </article>
           <article class="more">
-            <div class="shot">
-              <img src="/images/websites/clean-choice-janitorial-desktop.webp" width="1440" height="900" alt="Clean Choice Janitorial homepage: professional janitorial services for clean businesses." loading="lazy" decoding="async" />
-            </div>
+            <a class="frame-link" href="https://cleanchoicejanitorial.com" target="_blank" rel="noopener">
+              <div class="shot">
+                <img src="/images/websites/clean-choice-janitorial-desktop.webp" width="1440" height="900" alt="Clean Choice Janitorial homepage: professional janitorial services for clean businesses." loading="lazy" decoding="async" />
+              </div>
+            </a>
             <h3>Clean Choice Janitorial</h3>
             <p>Commercial cleaning for Gilbert and the East Valley, family owned since 1984.</p>
             <a class="visit" href="https://cleanchoicejanitorial.com" target="_blank" rel="noopener">Visit live site</a>
           </article>
           <article class="more">
-            <div class="shot">
-              <img src="/images/websites/valley-services-desktop.webp" width="1440" height="900" alt="Valley Services Restoration homepage: damage restoration with a before and after kitchen." loading="lazy" decoding="async" />
-            </div>
+            <a class="frame-link" href="https://valleyfireandwater.com" target="_blank" rel="noopener">
+              <div class="shot">
+                <img src="/images/websites/valley-services-desktop.webp" width="1440" height="900" alt="Valley Services Restoration homepage: damage restoration with a before and after kitchen." loading="lazy" decoding="async" />
+              </div>
+            </a>
             <h3>Valley Services Restoration</h3>
             <p>Fire and water restoration for the greater Phoenix area.</p>
             <a class="visit" href="https://valleyfireandwater.com" target="_blank" rel="noopener">Visit live site</a>
