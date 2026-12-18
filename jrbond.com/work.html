@@ -7121,26 +7121,22 @@
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">' +
           '<rect width="1200" height="750" fill="#141414"/>' +
           '<g stroke="#262626" stroke-width="1"><path d="M0 250H1200M0 500H1200M300 0V750M600 0V750M900 0V750"/></g>' +
-          '<g transform="translate(600 330)">' +
-          '<rect x="-52" y="-8" width="104" height="82" rx="12" fill="#2a2a2a"/>' +
-          '<path d="M-32 -8 V-30 a32 32 0 0 1 64 0 V-8" fill="none" stroke="#5f5f5f" stroke-width="12"/>' +
-          '<circle cy="28" r="10" fill="#8a8a8a"/><rect x="-4" y="34" width="8" height="20" rx="4" fill="#8a8a8a"/></g>' +
-          '<text x="600" y="470" fill="#7a7a7a" font-family="Inter,Arial,sans-serif" font-size="30" letter-spacing="4" text-anchor="middle">PRIVATE</text>' +
+          '<text x="600" y="390" fill="#f5f6f7" font-family="Inter,Arial,sans-serif" font-size="42" letter-spacing="2" text-anchor="middle">AI projects</text>' +
           '</svg>';
         var CARDS = [
           {
             href: "/work/ph-0b06105b.html",
             img: "data:image/svg+xml;utf8," + encodeURIComponent(AI_SVG),
-            alt: "A private, password-protected set of projects",
+            alt: "AI projects by Jonathan Bond",
             title: "AI Projects",
-            desc: "A private, password-protected selection of AI-native product work. Ask me for the password."
+            desc: "A selection of AI-native product work I designed and built, including Pemly, Partner Hub, and Comark."
           },
           {
             href: "one-signup-tool-three-products.html",
             img: "/images/wardsignup-hero.png",
             alt: "Ward Signup, a zero-login scheduling tool for ward secretaries",
-            title: "Shipped Solo: How One Signup Tool Became Three Products",
-            desc: "I designed, built, and shipped a scheduling tool for ward secretaries using Claude Code. Then the same foundation shipped twice more."
+            title: "Ward Signup: A No Login Scheduling Tool Built With AI",
+            desc: "I designed, built, and shipped a scheduling tool for ward secretaries using Claude Code."
           }
         ];
         function findCardByTitle(text) {
@@ -7187,6 +7183,95 @@
         var timer = setInterval(function () {
           tries += 1;
           if (inject() || tries > 80) clearInterval(timer);
+        }, 250);
+      })();
+    </script>
+
+    <!-- Make each Work card image a link to that project's page, matching the home page. -->
+    <script>
+      (function () {
+        var STYLE_ID = "work-image-link-styles";
+        function ensureStyles() {
+          if (document.getElementById(STYLE_ID)) return;
+          var style = document.createElement("style");
+          style.id = STYLE_ID;
+          style.textContent =
+            '[data-framer-name="Case Study"] [data-framer-name="Image"]{position:relative;cursor:pointer;}' +
+            "a.work-image-link{display:block;position:absolute;inset:0;z-index:2;border-radius:inherit;cursor:pointer;}" +
+            'a.work-image-link:focus{outline:none;}' +
+            'a.work-image-link:focus-visible{outline:2px solid #f5f6f7;outline-offset:3px;}' +
+            '[data-framer-name="Case Study"] [data-framer-name="Image"]:hover img{opacity:.92;transition:opacity .15s ease;}';
+          document.head.appendChild(style);
+        }
+        function primaryLink(card) {
+          var links = card.querySelectorAll("a[href]");
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].classList.contains("work-image-link")) continue;
+            if (links[i].getAttribute("href")) return links[i];
+          }
+          return null;
+        }
+        function resolveHref(href) {
+          if (!href) return href;
+          if (/^(https?:|mailto:|tel:|#)/i.test(href)) return href;
+          var hash = "";
+          var hashIdx = href.indexOf("#");
+          if (hashIdx >= 0) {
+            hash = href.slice(hashIdx);
+            href = href.slice(0, hashIdx);
+          }
+          if (!href || /\.html$/i.test(href) || href.slice(-1) === "/") {
+            return href + hash;
+          }
+          var cleaned = href.replace(/^\.\//, "");
+          if (cleaned.indexOf(".") === -1) {
+            return (href.charAt(0) === "/" ? href : cleaned) + ".html" + hash;
+          }
+          return href + hash;
+        }
+        function linkCard(card) {
+          var image = card.querySelector('[data-framer-name="Image"]');
+          if (!image) return false;
+          var source = primaryLink(card);
+          if (!source) return false;
+          var href = resolveHref(source.getAttribute("href"));
+          var titleEl = card.querySelector("h4");
+          var title = titleEl
+            ? titleEl.textContent.replace(/\s+/g, " ").trim()
+            : "project";
+          var link = image.querySelector("a.work-image-link");
+          if (!link) {
+            if (image.querySelector("a[href]")) return false;
+            link = document.createElement("a");
+            link.className = "work-image-link";
+            image.appendChild(link);
+          }
+          link.setAttribute("href", href);
+          link.setAttribute("aria-label", "View " + title);
+          var target = source.getAttribute("target");
+          var rel = source.getAttribute("rel");
+          if (target) link.setAttribute("target", target);
+          else link.removeAttribute("target");
+          if (rel) link.setAttribute("rel", rel);
+          else link.removeAttribute("rel");
+          return true;
+        }
+        function linkAll() {
+          ensureStyles();
+          var cards = document.querySelectorAll(
+            '[data-framer-name="Case Study"]'
+          );
+          var linked = 0;
+          for (var i = 0; i < cards.length; i++) {
+            if (linkCard(cards[i])) linked += 1;
+          }
+          return cards.length > 0 && linked === cards.length;
+        }
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries += 1;
+          linkAll();
+          if (tries > 80) clearInterval(timer);
         }, 250);
       })();
     </script>
