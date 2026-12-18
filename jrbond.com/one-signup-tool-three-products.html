@@ -341,11 +341,15 @@
         .proj .hero{padding-top:24px;}
       }
     </style>
+      <link rel="stylesheet" href="/mobile-nav.css" />
   </head>
   <body>
     <nav class="nav">
       <a class="logo" href="index.html">Jonathan Bond</a>
-      <div class="links">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="links" id="site-nav-links">
         <a href="work.html">Work</a>
         <a href="/websites">Websites</a>
         <a href="about.html">About</a>
@@ -538,6 +542,7 @@
         </p>
       </footer>
     </main>
+    <script src="/mobile-nav.js" defer></script>
   <script src="/websites-nav.js" defer></script>
   </body>
 </html>
