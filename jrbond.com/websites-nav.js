@@ -9,8 +9,16 @@
     style.textContent =
       "nav .framer-1pq9hmf{flex-wrap:nowrap}" +
       "@media (max-width:1199px){nav.framer-Hy2vK .framer-1pq9hmf{gap:28px!important}}" +
-      "@media (max-width:809px){nav.framer-Hy2vK .framer-1pq9hmf{gap:16px!important;flex-wrap:wrap;max-width:100%}}" +
-      "a[data-websites-nav] p,a[data-websites-nav]{white-space:nowrap}";
+      "a[data-websites-nav] p,a[data-websites-nav]{white-space:nowrap}" +
+      /* Keep the Framer mobile menu closed until the hamburger opens it. */
+      "@media (max-width:809px){" +
+      'nav[data-framer-name="Mobile/Closed"] .framer-1pq9hmf,' +
+      "nav.framer-v-1rkpzad .framer-1pq9hmf{display:none!important}" +
+      'nav[data-framer-name="Mobile/Closed"],' +
+      "nav.framer-v-1rkpzad.framer-1i6ukx5{height:auto!important;overflow:visible!important}" +
+      'nav[data-framer-name="Mobile/Opened"] .framer-1pq9hmf,' +
+      "nav.framer-v-18ybyce .framer-1pq9hmf{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important;width:100%!important;max-width:100%!important}" +
+      "}";
     document.head.appendChild(style);
   }
 
@@ -75,11 +83,32 @@
     for (var i = 0; i < navs.length; i++) decorate(navs[i]);
   }
 
-  pass();
-  var tries = 0;
-  var timer = setInterval(function () {
-    tries += 1;
+  function start() {
     pass();
-    if (tries > 80) clearInterval(timer);
-  }, 250);
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries += 1;
+      pass();
+      if (tries > 80) clearInterval(timer);
+    }, 250);
+  }
+
+  /* Style the closed menu immediately, but wait to mutate nav markup until
+     Framer has hydrated so React does not hit a mismatch. */
+  ensureStyle();
+  function afterHydration() {
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries += 1;
+      if (document.readyState === "complete" || tries > 50) {
+        clearInterval(timer);
+        start();
+      }
+    }, 100);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", afterHydration);
+  } else {
+    afterHydration();
+  }
 })();
