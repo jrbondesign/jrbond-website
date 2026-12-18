@@ -2987,6 +2987,7 @@
       .framer-JtKEY.framer-v-r8l98d .framer-3fy75b {
         align-self: unset;
         height: 287px;
+        width: 100%;
       }
       @supports (background: -webkit-named-image(i)) and
         (not (font-palette: dark)) {
@@ -3574,7 +3575,7 @@
 
     <!-- End of headEnd -->
       <style>html{color-scheme:dark}</style>
-  <style id="jr-responsive">@media (max-width:809.98px){footer.framer-fLX6i .framer-1i7kmmd{width:100%!important;max-width:none!important}}</style></head>
+  <style id="jr-responsive">@media (max-width:809.98px){footer.framer-fLX6i .framer-1i7kmmd{width:100%!important;max-width:none!important}.framer-JtKEY.framer-v-r8l98d .framer-3fy75b{width:100%!important;max-width:100%!important}}[data-jr-injected="1"]{opacity:1!important;transform:none!important;visibility:visible!important}</style></head>
   <body class="framer-body-S4qrJvlVD">
     <script
       async
@@ -7133,27 +7134,59 @@
             desc: "I designed, built, and shipped a scheduling tool for ward secretaries using Claude Code."
           }
         ];
-        function findCardByTitle(text) {
+        function cardFromTitleNode(h4) {
+          var node = h4;
+          while (node && node !== document.body) {
+            if (node.getAttribute && node.getAttribute("data-framer-name") === "Case Study") return node;
+            node = node.parentElement;
+          }
+          return null;
+        }
+        function isShown(el) {
+          if (!el) return false;
+          var node = el;
+          while (node && node !== document.documentElement) {
+            var style = window.getComputedStyle(node);
+            if (style.display === "none" || style.visibility === "hidden") return false;
+            node = node.parentElement;
+          }
+          var rect = el.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0;
+        }
+        function countCardsByTitle(text) {
+          var count = 0;
           var h4s = document.querySelectorAll("h4");
           for (var i = 0; i < h4s.length; i++) {
             if (h4s[i].textContent.indexOf(text) === -1) continue;
-            var node = h4s[i];
-            while (node && node !== document.body) {
-              if (node.getAttribute && node.getAttribute("data-framer-name") === "Case Study") return node;
-              node = node.parentElement;
-            }
+            if (cardFromTitleNode(h4s[i])) count += 1;
+          }
+          return count;
+        }
+        function findVisibleCardByTitle(text) {
+          var h4s = document.querySelectorAll("h4");
+          for (var i = 0; i < h4s.length; i++) {
+            if (h4s[i].textContent.indexOf(text) === -1) continue;
+            var card = cardFromTitleNode(h4s[i]);
+            if (card && isShown(card)) return card;
           }
           return null;
         }
         function inject() {
-          if (findCardByTitle(CARDS[0].title)) return true;
-          var card = findCardByTitle("Boosting Revenue");
+          if (findVisibleCardByTitle(CARDS[0].title)) return true;
+          // Framer keeps desktop/tablet/phone copies until hydration. Cloning
+          // before that gets wiped, and cloning the first match can land in a
+          // hidden breakpoint. Wait until only the live variant remains.
+          if (countCardsByTitle("Boosting Revenue") !== 1) return false;
+          var card = findVisibleCardByTitle("Boosting Revenue");
           if (!card || !card.parentElement) return false;
-          if (parseFloat(getComputedStyle(card).opacity) < 0.9) return false;
+          if (card.parentElement.querySelector('[data-jr-injected="1"]')) {
+            return !!findVisibleCardByTitle(CARDS[0].title);
+          }
           for (var i = 0; i < CARDS.length; i++) {
             var spec = CARDS[i];
             var clone = card.cloneNode(true);
             clone.removeAttribute("data-framer-appear-id");
+            clone.setAttribute("data-jr-injected", "1");
             clone.style.opacity = "1";
             clone.style.transform = "none";
             var img = clone.querySelector("img");
@@ -7171,13 +7204,16 @@
             for (var j = 0; j < links.length; j++) links[j].setAttribute("href", spec.href);
             card.parentElement.insertBefore(clone, card);
           }
-          return true;
+          return !!findVisibleCardByTitle(CARDS[0].title);
         }
-        var tries = 0;
-        var timer = setInterval(function () {
-          tries += 1;
-          if (inject() || tries > 80) clearInterval(timer);
-        }, 250);
+        inject();
+        var timer = setInterval(inject, 250);
+        var observer = new MutationObserver(function () {
+          inject();
+        });
+        observer.observe(document.documentElement, { childList: true, subtree: true });
+        window.addEventListener("load", inject);
+        window.addEventListener("pageshow", inject);
       })();
     </script>
 
