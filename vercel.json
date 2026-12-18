@@ -16,6 +16,14 @@
       "destination": "/jrbond.com/index.html"
     },
     {
+      "source": "/websites",
+      "destination": "/jrbond.com/websites.html"
+    },
+    {
+      "source": "/websites/",
+      "destination": "/jrbond.com/websites.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/jrbond.com/$1"
     }
