@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jonathan Bond - Websites</title>
+    <meta
+      name="description"
+      content="Websites and products designed and built by Jonathan Bond. Pemly is the flagship in progress, followed by live client sites."
+    />
+    <link rel="icon" href="/images/UW0H2OtQl7EdKLqyhQs26GI2Y.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jonathan Bond - Websites" />
+    <meta
+      property="og:description"
+      content="Websites and products designed and built by Jonathan Bond. Pemly is the flagship in progress, followed by live client sites."
+    />
+    <meta property="og:image" content="https://jrbond.com/images/websites/pemly-marketing-desktop.webp" />
+    <meta property="og:url" content="https://jrbond.com/websites" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jonathan Bond - Websites" />
+    <meta
+      name="twitter:description"
+      content="Websites and products designed and built by Jonathan Bond. Pemly is the flagship in progress, followed by live client sites."
+    />
+    <meta name="twitter:image" content="https://jrbond.com/images/websites/pemly-marketing-desktop.webp" />
+    <link rel="canonical" href="https://jrbond.com/websites" />
+    <meta name="robots" content="max-image-preview:large" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQP6FPG44H"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-RQP6FPG44H");
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #0d0d0d;
+        --fg: #f5f6f7;
+        --muted: #999999;
+        --pill: #2e2e2e;
+        --pill-hover: #3a3a3a;
+        --border: #2a2a2a;
+        --card: #141414;
+        --bar: #1a1a1a;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+      }
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 40px 40px 24px;
+        background: rgba(13, 13, 13, 0.92);
+        backdrop-filter: blur(16px);
+      }
+      .nav .logo {
+        font-family: "Manrope", sans-serif;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 36px;
+        color: var(--fg);
+        text-decoration: none;
+        width: 222px;
+      }
+      .nav .links {
+        display: flex;
+        gap: 48px;
+      }
+      .nav .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 18px;
+        line-height: 27px;
+        color: var(--fg);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav .links a:hover,
+      .nav .links a[aria-current="page"] {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+      }
+      .nav .contact-pill,
+      .say-hello,
+      .visit {
+        font-size: 18px;
+        line-height: 24px;
+        color: var(--fg);
+        text-decoration: none;
+        background: var(--pill);
+        border-radius: 32px;
+        padding: 14px 24px;
+      }
+      .nav .contact-pill:hover,
+      .say-hello:hover,
+      .visit:hover {
+        background: var(--pill-hover);
+      }
+      .nav .contact-pill {
+        display: inline-flex;
+        justify-content: center;
+        min-width: 140px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+      .hero {
+        padding: 196px 0 28px;
+      }
+      .eyebrow {
+        margin: 0 0 18px;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      h1 {
+        font-family: "Manrope", sans-serif;
+        font-weight: 500;
+        font-size: 72px;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        margin: 0 0 24px;
+        max-width: 920px;
+      }
+      .lede {
+        margin: 0;
+        max-width: 720px;
+        font-family: "Manrope", sans-serif;
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      section {
+        padding: 72px 0 16px;
+      }
+      .section-head {
+        margin-bottom: 36px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      h2 {
+        font-family: "Manrope", sans-serif;
+        font-weight: 500;
+        font-size: 40px;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      .section-note {
+        margin: 12px 0 0;
+        max-width: 640px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .flagship {
+        display: grid;
+        grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+        gap: 48px;
+        align-items: start;
+      }
+      h3 {
+        font-family: "Manrope", sans-serif;
+        font-weight: 500;
+        font-size: 36px;
+        letter-spacing: -0.03em;
+        margin: 0 0 16px;
+      }
+      .copy p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 20px;
+        padding: 0;
+        list-style: none;
+      }
+      .tags li {
+        font-size: 13px;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        color: var(--fg);
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 8px 12px;
+      }
+      .visit {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 15px;
+        padding: 10px 18px;
+      }
+      .stages {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .stage-label {
+        margin: 0 0 10px;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 168px;
+        gap: 16px;
+        align-items: end;
+      }
+      .browser,
+      .phone,
+      .shot {
+        background: var(--card);
+        border: 1px solid var(--border);
+      }
+      .browser,
+      .shot {
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .browser-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 12px;
+        background: var(--bar);
+        border-bottom: 1px solid var(--border);
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3a3a3a;
+      }
+      .url {
+        margin-left: 8px;
+        font-size: 12px;
+        color: #8d8d8d;
+        background: #111;
+        border-radius: 999px;
+        padding: 3px 10px;
+      }
+      .browser img,
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1440 / 900;
+        object-fit: cover;
+        object-position: top center;
+        background: #111;
+      }
+      .phone {
+        border-radius: 24px;
+        padding: 8px;
+        box-shadow: inset 0 0 0 1px #333;
+      }
+      .phone img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 390 / 844;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 16px;
+        background: #111;
+      }
+      .slot-note {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .feature {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.75fr);
+        gap: 40px;
+        align-items: center;
+        padding: 40px 0;
+        border-top: 1px solid var(--border);
+      }
+      .feature:last-child {
+        border-bottom: 1px solid var(--border);
+      }
+      .feature h3 {
+        font-size: 30px;
+      }
+      .more-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px 22px;
+      }
+      .more h3 {
+        font-size: 22px;
+        margin: 14px 0 8px;
+      }
+      .more p {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.45;
+        min-height: 44px;
+      }
+      .more .visit {
+        font-size: 14px;
+        padding: 8px 14px;
+      }
+      .footer {
+        margin-top: 72px;
+        border-top: 1px solid var(--border);
+        padding: 80px 0 48px;
+      }
+      .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 48px;
+      }
+      .footer h2 {
+        font-size: 56px;
+        font-weight: 400;
+        margin: 0 0 28px;
+      }
+      .social {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+      }
+      .social a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 18px;
+        color: var(--fg);
+        text-decoration: none;
+      }
+      .social a:hover {
+        text-decoration: underline;
+      }
+      .copyright {
+        margin: 56px 0 0;
+        font-size: 16px;
+      }
+      .built-note {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      @media (max-width: 980px) {
+        .flagship,
+        .feature {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .more-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 809px) {
+        .nav {
+          flex-wrap: wrap;
+          padding: 20px 20px 12px;
+          row-gap: 0;
+        }
+        .nav .logo {
+          font-size: 20px;
+          width: auto;
+          line-height: 28px;
+        }
+        .nav .links {
+          order: 3;
+          width: 100%;
+          gap: 20px;
+        }
+        .nav .contact-pill {
+          min-width: 0;
+          padding: 10px 16px;
+          font-size: 16px;
+        }
+        .wrap {
+          padding: 0 20px;
+        }
+        .hero {
+          padding-top: 168px;
+        }
+        h1 {
+          font-size: 40px;
+        }
+        .lede {
+          font-size: 18px;
+        }
+        h2 {
+          font-size: 30px;
+        }
+        .pair {
+          grid-template-columns: minmax(0, 1fr) 112px;
+          gap: 10px;
+        }
+        .more-grid {
+          grid-template-columns: 1fr;
+        }
+        .more p {
+          min-height: 0;
+        }
+        .footer h2 {
+          font-size: 36px;
+        }
+        .footer-grid {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 28px;
+        }
+        .social {
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="logo" href="/">Jonathan Bond</a>
+      <div class="links">
+        <a href="/work.html">Work</a>
+        <a href="/websites" aria-current="page">Websites</a>
+        <a href="/about.html">About</a>
+      </div>
+      <a class="contact-pill" href="/contact.html">Contact</a>
+    </nav>
+
+    <main>
+      <header class="hero wrap">
+        <p class="eyebrow">Websites</p>
+        <h1>Products and sites, shipped.</h1>
+        <p class="lede">
+          I sit between product and design. Problem first, then the interface, then the code that goes live. This is the current set.
+        </p>
+      </header>
+
+      <section class="wrap" id="flagship">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01</p>
+            <h2>Flagship product, in progress</h2>
+          </div>
+          <p class="section-note">Designed and built by Jonathan. Active, and still moving.</p>
+        </div>
+        <div class="flagship">
+          <div class="copy">
+            <h3>Pemly</h3>
+            <ul class="tags">
+              <li>Product</li>
+              <li>Design</li>
+              <li>Build</li>
+              <li>In progress</li>
+            </ul>
+            <p>
+              Home service crews send a voice note or photo from the job. Pemly turns it into a customer update the office reviews before it goes out. One channel for the crew, a separate line for the customer, translation and an assistant across both.
+            </p>
+            <p>
+              The marketing site is live. The app is in private beta, so the workspace frames below are labeled slots until the authenticated screens are dropped in.
+            </p>
+            <a class="visit" href="https://pemly.app" target="_blank" rel="noopener">Visit pemly.app</a>
+          </div>
+          <div class="stages">
+            <div>
+              <p class="stage-label">Marketing site</p>
+              <div class="pair">
+                <div class="browser">
+                  <div class="browser-bar" aria-hidden="true">
+                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                    <span class="url">pemly.app</span>
+                  </div>
+                  <img
+                    src="/images/websites/pemly-marketing-desktop.webp"
+                    width="1440"
+                    height="900"
+                    alt="Pemly marketing site on desktop: keep your crew, office, and customers in the loop on every job."
+                    decoding="async"
+                  />
+                </div>
+                <div class="phone">
+                  <img
+                    src="/images/websites/pemly-marketing-mobile.webp"
+                    width="390"
+                    height="844"
+                    alt="Pemly marketing site on a phone, with the same headline and early access form."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </div>
+            <div>
+              <p class="stage-label">App workspace</p>
+              <div class="pair">
+                <div class="browser">
+                  <div class="browser-bar" aria-hidden="true">
+                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                    <span class="url">pemly.app/app</span>
+                  </div>
+                  <img
+                    src="/images/websites/pemly-app-desktop.png"
+                    width="1440"
+                    height="900"
+                    alt="Labeled slot for the Pemly app workspace on desktop. Replace images/websites/pemly-app-desktop.png with the authenticated screenshot."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="phone">
+                  <img
+                    src="/images/websites/pemly-app-mobile.png"
+                    width="390"
+                    height="844"
+                    alt="Labeled slot for the Pemly app workspace on mobile. Replace images/websites/pemly-app-mobile.png with the authenticated screenshot."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <p class="slot-note">Login is required for the live workspace. These frames hold the place for those shots.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="lead">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02</p>
+            <h2>Lead live sites</h2>
+          </div>
+          <p class="section-note">Five sites with a clear job, on desktop and on a phone.</p>
+        </div>
+
+        <article class="feature">
+          <div class="pair">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="url">localsenioradvisor.com</span>
+              </div>
+              <img src="/images/websites/local-senior-advisor-desktop.webp" width="1440" height="900" alt="Local Senior Advisor homepage: find the right senior living community with local experts." loading="lazy" decoding="async" />
+            </div>
+            <div class="phone">
+              <img src="/images/websites/local-senior-advisor-mobile.webp" width="390" height="844" alt="Local Senior Advisor on a phone, with a zip code field and Get Started." loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="copy">
+            <h3>Local Senior Advisor</h3>
+            <ul class="tags"><li>Product</li><li>Design</li></ul>
+            <p>Families search by zip and reach an advisor who covers that area. A directory with a person attached, not a national list that leaves them guessing.</p>
+            <a class="visit" href="https://localsenioradvisor.com" target="_blank" rel="noopener">Visit live site</a>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="pair">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="url">wardsignup.com</span>
+              </div>
+              <img src="/images/websites/wardsignup-desktop.webp" width="1440" height="900" alt="Ward Signup homepage: simple scheduling for your ward, with no member login." loading="lazy" decoding="async" />
+            </div>
+            <div class="phone">
+              <img src="/images/websites/wardsignup-mobile.webp" width="390" height="844" alt="Ward Signup on a phone, with Get Started and common use cases." loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="copy">
+            <h3>Ward Signup</h3>
+            <ul class="tags"><li>Product</li><li>Design</li><li>Build</li></ul>
+            <p>A ward secretary shares one link. Members pick a slot and type a name. No accounts, no app. As easy as the paper sheet it replaces.</p>
+            <a class="visit" href="https://wardsignup.com" target="_blank" rel="noopener">Visit live site</a>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="pair">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="url">recoverypathcoaching.com</span>
+              </div>
+              <img src="/images/websites/recovery-path-coaching-desktop.webp" width="1440" height="900" alt="Recovery Path Coaching homepage: a steady walking partner on the recovery path." loading="lazy" decoding="async" />
+            </div>
+            <div class="phone">
+              <img src="/images/websites/recovery-path-coaching-mobile.webp" width="390" height="844" alt="Recovery Path Coaching on a phone, opening with a portrait and the same headline." loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="copy">
+            <h3>Recovery Path Coaching</h3>
+            <ul class="tags"><li>Design</li><li>Web</li></ul>
+            <p>A sober coach with 38 years of recovery, presented as a calm practice. Clients and families can start a conversation without a pitch or an intake form.</p>
+            <a class="visit" href="https://recoverypathcoaching.com" target="_blank" rel="noopener">Visit live site</a>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="pair">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="url">npelectricaz.com</span>
+              </div>
+              <img src="/images/websites/next-phase-electric-desktop.webp" width="1440" height="900" alt="Next Phase Electric homepage: expert electrical solutions for Queen Creek and the East Valley." loading="lazy" decoding="async" />
+            </div>
+            <div class="phone">
+              <img src="/images/websites/next-phase-electric-mobile.webp" width="390" height="844" alt="Next Phase Electric on a phone, with Book Online and the phone number." loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="copy">
+            <h3>Next Phase Electric</h3>
+            <ul class="tags"><li>Design</li><li>Web</li></ul>
+            <p>A licensed Queen Creek electrician with a straight offer: reliable work, a phone number, and a way to book online.</p>
+            <a class="visit" href="https://npelectricaz.com" target="_blank" rel="noopener">Visit live site</a>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="pair">
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="url">pusheachothertothetop.com</span>
+              </div>
+              <img src="/images/websites/push-each-other-desktop.webp" width="1440" height="900" alt="Push Each Other to the Top podcast homepage, with Start Listening and the show art." loading="lazy" decoding="async" />
+            </div>
+            <div class="phone">
+              <img src="/images/websites/push-each-other-mobile.webp" width="390" height="844" alt="Push Each Other to the Top on a phone, with the episode description and Start Listening." loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="copy">
+            <h3>Push Each Other to the Top</h3>
+            <ul class="tags"><li>Design</li><li>Web</li></ul>
+            <p>A recovery podcast with one job on the page: press play. Hosts, episode length, and the subscribe links are right there.</p>
+            <a class="visit" href="https://pusheachothertothetop.com" target="_blank" rel="noopener">Visit live site</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="wrap" id="more">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03</p>
+            <h2>Additional client and care sites</h2>
+          </div>
+          <p class="section-note">A tighter grid. Desktop frame, one line, live link.</p>
+        </div>
+        <div class="more-grid">
+          <article class="more">
+            <div class="shot">
+              <img src="/images/websites/caremanagers-swfl-desktop.webp" width="1440" height="900" alt="CareManagers of SWFL homepage: stay comfortably in your home." loading="lazy" decoding="async" />
+            </div>
+            <h3>CareManagers of SWFL</h3>
+            <p>Care management that helps seniors stay safely at home.</p>
+            <a class="visit" href="https://caremanagersswfl.com" target="_blank" rel="noopener">Visit live site</a>
+          </article>
+          <article class="more">
+            <div class="shot">
+              <img src="/images/websites/blind-ideas-desktop.webp" width="1440" height="900" alt="Blind Ideas homepage: quality interior finishes for multifamily and commercial spaces." loading="lazy" decoding="async" />
+            </div>
+            <h3>Blind Ideas</h3>
+            <p>Interior finishes for Arizona multifamily and commercial work.</p>
+            <a class="visit" href="https://blindideas.com" target="_blank" rel="noopener">Visit live site</a>
+          </article>
+          <article class="more">
+            <div class="shot">
+              <img src="/images/websites/swift-arizona-desktop.webp" width="1440" height="900" alt="Swift Arizona homepage: a luxury pool and outdoor living space." loading="lazy" decoding="async" />
+            </div>
+            <h3>Swift Arizona</h3>
+            <p>Luxury outdoor spaces designed and built for Arizona homes.</p>
+            <a class="visit" href="https://swiftarizona.com" target="_blank" rel="noopener">Visit live site</a>
+          </article>
+          <article class="more">
+            <div class="shot">
+              <img src="/images/websites/clean-choice-janitorial-desktop.webp" width="1440" height="900" alt="Clean Choice Janitorial homepage: professional janitorial services for clean businesses." loading="lazy" decoding="async" />
+            </div>
+            <h3>Clean Choice Janitorial</h3>
+            <p>Commercial cleaning for Gilbert and the East Valley, family owned since 1984.</p>
+            <a class="visit" href="https://cleanchoicejanitorial.com" target="_blank" rel="noopener">Visit live site</a>
+          </article>
+          <article class="more">
+            <div class="shot">
+              <img src="/images/websites/valley-services-desktop.webp" width="1440" height="900" alt="Valley Services Restoration homepage: damage restoration with a before and after kitchen." loading="lazy" decoding="async" />
+            </div>
+            <h3>Valley Services Restoration</h3>
+            <p>Fire and water restoration for the greater Phoenix area.</p>
+            <a class="visit" href="https://valleyfireandwater.com" target="_blank" rel="noopener">Visit live site</a>
+          </article>
+          <article class="more">
+            <div class="shot">
+              <img src="/images/websites/fort-myers-acupuncture-desktop.webp" width="1440" height="900" alt="Fort Myers Acupuncture and Massage homepage: live better, pain free." loading="lazy" decoding="async" />
+            </div>
+            <h3>Fort Myers Acupuncture &amp; Massage</h3>
+            <p>Acupuncture and massage in Fort Myers, founded in 1993.</p>
+            <a class="visit" href="https://fortmyersacupuncturemassage.com" target="_blank" rel="noopener">Visit live site</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Let's Talk</h2>
+          <a class="say-hello" href="/contact.html">Contact: Say Hello! 👋</a>
+        </div>
+        <div class="social">
+          <a href="https://adplist.org/mentors/jonathan-bond" target="_blank" rel="noopener">ADPList</a>
+          <a href="https://x.com/jrbond" target="_blank" rel="noopener">X</a>
+          <a href="https://www.linkedin.com/in/jbond/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <p class="copyright">© 2026 jrbond.com</p>
+      <p class="built-note">This site was designed and built in code with Claude Code.</p>
+    </footer>
+    <script src="/websites-nav.js" defer></script>
+  </body>
+</html>
