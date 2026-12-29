@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- PLACEHOLDER: Wren to confirm page title and meta description. -->
+    <title>Free Usability Score for SaaS Teams | Jonathan Bond</title>
+    <meta name="description" content="Request a free AI predicted usability score for one workflow in your product, reviewed by Jonathan Bond, a principal product designer." />
+    <link rel="icon" href="/images/UW0H2OtQl7EdKLqyhQs26GI2Y.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Free Usability Score for SaaS Teams | Jonathan Bond" />
+    <meta property="og:description" content="Request a free AI predicted usability score for one workflow in your product, reviewed by Jonathan Bond, a principal product designer." />
+    <!-- PLACEHOLDER: social image reuses the homepage image; replace if Dana provides a dedicated image. -->
+    <meta property="og:image" content="https://jrbond.com/images/sugka9Y0KJVCSvGM8qQXDxsIO8.jpeg" />
+    <meta property="og:url" content="https://jrbond.com/usability-score" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Usability Score for SaaS Teams | Jonathan Bond" />
+    <meta name="twitter:description" content="Request a free AI predicted usability score for one workflow in your product, reviewed by Jonathan Bond, a principal product designer." />
+    <meta name="twitter:image" content="https://jrbond.com/images/sugka9Y0KJVCSvGM8qQXDxsIO8.jpeg" />
+    <link rel="canonical" href="https://jrbond.com/usability-score" />
+    <meta name="robots" content="max-image-preview:large" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RQP6FPG44H"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-RQP6FPG44H");
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- DESIGN: page shell uses the existing site styles. Apply Dana's approved desktop and phone mockup here. -->
+    <style>
+      /* Shared styles copied from the inline styles in /websites. */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #0d0d0d;
+        --fg: #f5f6f7;
+        --muted: #999999;
+        --pill: #2e2e2e;
+        --pill-hover: #3a3a3a;
+        --border: #2a2a2a;
+        --card: #141414;
+        --bar: #1a1a1a;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+      }
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 40px 40px 24px;
+        background: rgba(13, 13, 13, 0.92);
+        backdrop-filter: blur(16px);
+      }
+      .nav .logo {
+        font-family: "Manrope", sans-serif;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 36px;
+        color: var(--fg);
+        text-decoration: none;
+        width: 222px;
+      }
+      .nav .links {
+        display: flex;
+        gap: 48px;
+      }
+      .nav .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 18px;
+        line-height: 27px;
+        color: var(--fg);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav .links a:hover,
+      .nav .links a[aria-current="page"] {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+      }
+      .nav .contact-pill,
+      .say-hello,
+      .visit {
+        font-size: 18px;
+        line-height: 24px;
+        color: var(--fg);
+        text-decoration: none;
+        background: var(--pill);
+        border-radius: 32px;
+        padding: 14px 24px;
+      }
+      .nav .contact-pill:hover,
+      .say-hello:hover,
+      .visit:hover {
+        background: var(--pill-hover);
+      }
+      .nav .contact-pill {
+        display: inline-flex;
+        justify-content: center;
+        min-width: 140px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-inline: 40px;
+      }
+      .hero.wrap {
+        padding-top: 196px;
+        padding-bottom: 48px;
+      }
+      .eyebrow {
+        margin: 0 0 18px;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      h1 {
+        font-family: "Manrope", sans-serif;
+        font-weight: 500;
+        font-size: 72px;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        margin: 0 0 24px;
+        max-width: 920px;
+      }
+      .lede {
+        margin: 0;
+        max-width: 720px;
+        font-family: "Manrope", sans-serif;
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      section.wrap {
+        padding-top: 96px;
+        padding-bottom: 32px;
+      }
+      .section-head {
+        margin-bottom: 36px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      h2 {
+        font-family: "Manrope", sans-serif;
+        font-weight: 500;
+        font-size: 40px;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      .section-note {
+        margin: 12px 0 0;
+        max-width: 640px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .footer {
+        margin-top: 72px;
+        border-top: 1px solid var(--border);
+        padding-top: 80px;
+        padding-bottom: 48px;
+      }
+      .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 48px;
+      }
+      .footer h2 {
+        font-size: 56px;
+        font-weight: 400;
+        margin: 0 0 28px;
+      }
+      .social {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+      }
+      .social a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 18px;
+        color: var(--fg);
+        text-decoration: none;
+      }
+      .social a:hover {
+        text-decoration: underline;
+      }
+      .copyright {
+        margin: 56px 0 0;
+        font-size: 16px;
+      }
+      .built-note {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* Styles added for this page. */
+
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 4px;
+      }
+      main > section:not(:first-child) {
+        scroll-margin-top: 140px;
+      }
+      .request {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px 24px;
+        margin-top: 36px;
+      }
+      .request-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        max-width: 100%;
+        padding: 14px 28px;
+        border-radius: 32px;
+        background: var(--fg);
+        color: var(--bg);
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 24px;
+        text-align: center;
+        text-decoration: none;
+      }
+      .request-button:hover {
+        background: #dcdcdc;
+      }
+      .request-fallback {
+        margin: 0;
+        max-width: 480px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .email {
+        color: var(--fg);
+        font-weight: 500;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .grid.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .card {
+        padding: 28px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+      }
+      .card h3 {
+        font-size: 24px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 0 0 12px;
+      }
+      .card p,
+      .panel p,
+      details p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      .card .price {
+        margin-bottom: 12px;
+        color: var(--fg);
+        font-weight: 500;
+      }
+      .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        margin-bottom: 20px;
+        border-radius: 50%;
+        background: var(--pill);
+        font-size: 16px;
+      }
+      .panel {
+        padding: 32px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+      }
+      .panel p + p,
+      .panel .text-link {
+        margin-top: 16px;
+      }
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 17px;
+        text-underline-offset: 6px;
+      }
+      .faq details {
+        border-bottom: 1px solid var(--border);
+      }
+      .faq summary {
+        padding: 22px 0;
+        min-height: 44px;
+        cursor: pointer;
+        font-family: "Manrope", sans-serif;
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+      .faq details p {
+        padding: 0 0 24px;
+        max-width: 760px;
+      }
+      @media (max-width: 980px) {
+        .grid,
+        .grid.four {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        main > section:not(:first-child) {
+          scroll-margin-top: 130px;
+        }
+      }
+      @media (max-width: 809px) {
+        .nav {
+          flex-wrap: wrap;
+          padding: 20px 20px 12px;
+          row-gap: 0;
+        }
+        .nav .logo {
+          font-size: 20px;
+          width: auto;
+          line-height: 28px;
+        }
+        .nav .links {
+          order: 3;
+          width: 100%;
+          gap: 20px;
+        }
+        .nav .contact-pill {
+          min-width: 0;
+          padding: 10px 16px;
+          font-size: 16px;
+        }
+        .wrap {
+          padding-inline: 20px;
+        }
+        .hero.wrap {
+          padding-top: 168px;
+          padding-bottom: 32px;
+        }
+        section.wrap {
+          padding-top: 72px;
+          padding-bottom: 24px;
+        }
+        .footer.wrap {
+          padding-top: 64px;
+          padding-bottom: 48px;
+        }
+        h1 {
+          font-size: 40px;
+        }
+        .lede {
+          font-size: 18px;
+        }
+        h2 {
+          font-size: 30px;
+        }
+        .grid,
+        .grid.four {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .card,
+        .panel {
+          padding: 24px;
+        }
+        .request-button {
+          width: 100%;
+        }
+        .footer h2 {
+          font-size: 36px;
+        }
+        .footer-grid {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 28px;
+        }
+        .social {
+          align-items: flex-start;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="/">Jonathan Bond</a>
+      <div class="links">
+        <a href="/work.html">Work</a>
+        <a href="/websites">Websites</a>
+        <a href="/about.html">About</a>
+      </div>
+      <a class="contact-pill" href="/contact.html">Contact</a>
+    </nav>
+
+
+    <main>
+      <!-- SECTION: hero -->
+      <section class="hero wrap" id="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Usability score</p>
+        <!-- PLACEHOLDER: hero headline and subhead adapted from the offer. Wren to write final copy. -->
+        <h1 id="hero-title">Get a free usability score for your product.</h1>
+        <p class="lede">
+          An AI predicted usability score, based on SUS and rated from 0 to 100, reviewed by Jonathan Bond, a principal product designer. Later, you can confirm the findings with your own users.
+        </p>
+        <div class="request">
+          <a class="request-button" href="mailto:jon@jrbond.com?subject=Free%20usability%20score%20request&amp;body=Hi%20Jonathan%2C%0D%0A%0D%0APlease%20send%20me%20a%20free%20usability%20score.%0D%0A%0D%0AName%3A%20%0D%0AProduct%20URL%3A%20%0D%0AThe%20one%20workflow%20to%20score%3A%20%0D%0A%0D%0AThanks">Request your free score</a>
+          <p class="request-fallback">Or write to <span class="email">jon@jrbond.com</span> and include your name, product URL and the one workflow to score.</p>
+        </div>
+      </section>
+
+      <!-- SECTION: what you get -->
+      <section class="wrap" id="what-you-get" aria-labelledby="what-you-get-title">
+        <div class="section-head">
+          <h2 id="what-you-get-title">What you get</h2>
+        </div>
+        <!-- PLACEHOLDER: Wren to confirm deliverable wording from the offer. -->
+        <div class="grid">
+          <article class="card">
+            <h3>A predicted score</h3>
+            <p>A predicted usability score out of 100 for the workflow you choose.</p>
+          </article>
+          <article class="card">
+            <h3>Friction points and fixes</h3>
+            <p>Three friction points, each with a real screenshot and one suggested fix, plus one thing the product does well.</p>
+          </article>
+          <article class="card">
+            <h3>A designer's review</h3>
+            <p>AI predicted, reviewed by me, not yet tested with your users.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION: how it works -->
+      <section class="wrap" id="how-it-works" aria-labelledby="how-it-works-title">
+        <div class="section-head">
+          <h2 id="how-it-works-title">How it works</h2>
+        </div>
+        <!-- PLACEHOLDER: Wren to write final steps. -->
+        <ol class="grid">
+          <li class="card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Send your product link</h3>
+            <p>Email your name, your product URL and the one workflow you want scored.</p>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>I review that workflow</h3>
+            <p>I prepare an AI predicted usability score and review it as a principal product designer.</p>
+          </li>
+          <li class="card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Receive your free score</h3>
+            <p>I reply by email with your free predicted score. You decide whether to take a next step.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- SECTION: options -->
+      <section class="wrap" id="options" aria-labelledby="options-title">
+        <div class="section-head">
+          <h2 id="options-title">Ways to go further</h2>
+        </div>
+        <!-- PLACEHOLDER: pricing text mirrors the offer. Wren to confirm final wording. -->
+        <ul class="grid four">
+          <li class="card">
+            <h3>Predicted score</h3>
+            <p class="price">Free</p>
+            <p>A first look at one workflow, reviewed by me.</p>
+          </li>
+          <li class="card">
+            <h3>Reviewed report</h3>
+            <p class="price">$149 to $299</p>
+            <p>A designer reviewed report with video.</p>
+          </li>
+          <li class="card">
+            <h3>Fix audit</h3>
+            <p class="price">$500 to $1,500</p>
+            <p>An audit focused on fixes for your product.</p>
+          </li>
+          <li class="card">
+            <h3>Fractional work</h3>
+            <p class="price">Ongoing collaboration</p>
+            <p>Work together on product design beyond a single review.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- SECTION: rescore -->
+      <section class="wrap" id="rescore" aria-labelledby="rescore-title">
+        <div class="section-head">
+          <h2 id="rescore-title">Before and after</h2>
+        </div>
+        <!-- PLACEHOLDER: rescore description; Wren to write final copy. -->
+        <div class="panel">
+          <p>After you make fixes, the same workflow can be scored again to compare the result with the first score.</p>
+        </div>
+      </section>
+
+      <!-- SECTION: who it's for -->
+      <section class="wrap" id="who-its-for" aria-labelledby="who-its-for-title">
+        <div class="section-head">
+          <h2 id="who-its-for-title">Who it's for</h2>
+        </div>
+        <!-- PLACEHOLDER: Wren to write final audience copy. -->
+        <div class="panel">
+          <p>Founders and teams building small business software and CRM style SaaS products.</p>
+        </div>
+      </section>
+
+      <!-- SECTION: about Jonathan -->
+      <section class="wrap" id="about-jonathan" aria-labelledby="about-jonathan-title">
+        <div class="section-head">
+          <h2 id="about-jonathan-title">Who reviews your product</h2>
+        </div>
+        <!-- PLACEHOLDER: Wren to write final biography. -->
+        <div class="panel">
+          <p>I'm Jonathan Bond, a principal product designer with 14+ years of experience. I'm also a Top 1% and 3x ADPList Super Mentor.</p>
+          <a class="text-link" href="/about.html">More about Jonathan</a>
+        </div>
+      </section>
+
+      <!-- SECTION: FAQ -->
+      <section class="wrap" id="faq" aria-labelledby="faq-title">
+        <div class="section-head">
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <!-- PLACEHOLDER: FAQ drafted for the page shell. Wren to write final questions and answers. -->
+        <div class="faq">
+          <details open>
+            <summary>Is the first score free?</summary>
+            <p>Yes. The first AI predicted score, reviewed by me, is free. A designer reviewed report with video, a fix audit and fractional work are optional next steps.</p>
+          </details>
+          <details>
+            <summary>What should I send?</summary>
+            <p>Send your name, your product URL and the one workflow you want scored.</p>
+          </details>
+          <details>
+            <summary>Is the predicted score the same as testing with users?</summary>
+            <p>No. The predicted score is based on the System Usability Scale (SUS). It is AI predicted and reviewed by me, and it is not a substitute for testing with your own users.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION: final call to action -->
+      <section class="wrap" id="request" aria-labelledby="request-title">
+        <div class="section-head">
+          <h2 id="request-title">Send me one workflow to score</h2>
+          <!-- PLACEHOLDER: Wren to write final call to action. -->
+          <p class="section-note">Tell me what to look at and I'll send back a free predicted score.</p>
+        </div>
+        <div class="request">
+          <a class="request-button" href="mailto:jon@jrbond.com?subject=Free%20usability%20score%20request&amp;body=Hi%20Jonathan%2C%0D%0A%0D%0APlease%20send%20me%20a%20free%20usability%20score.%0D%0A%0D%0AName%3A%20%0D%0AProduct%20URL%3A%20%0D%0AThe%20one%20workflow%20to%20score%3A%20%0D%0A%0D%0AThanks">Request your free score</a>
+          <p class="request-fallback">Or write to <span class="email">jon@jrbond.com</span> and include your name, product URL and the one workflow to score.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Let's Talk</h2>
+          <a class="say-hello" href="/contact.html">Contact: Say Hello! 👋</a>
+        </div>
+        <div class="social">
+          <a href="https://adplist.org/mentors/jonathan-bond" target="_blank" rel="noopener">ADPList</a>
+          <a href="https://x.com/jrbond" target="_blank" rel="noopener">X</a>
+          <a href="https://www.linkedin.com/in/jbond/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <p class="copyright">© 2026 jrbond.com</p>
+      <p class="built-note">This site was designed and built in code with Claude Code.</p>
+    </footer>
+  </body>
+</html>

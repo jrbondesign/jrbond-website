@@ -24,6 +24,14 @@
       "destination": "/jrbond.com/websites.html"
     },
     {
+      "source": "/usability-score",
+      "destination": "/jrbond.com/usability-score.html"
+    },
+    {
+      "source": "/usability-score/",
+      "destination": "/jrbond.com/usability-score.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/jrbond.com/$1"
     }
