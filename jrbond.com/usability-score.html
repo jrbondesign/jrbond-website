@@ -120,6 +120,34 @@
   .close h2 { color: var(--text); margin-bottom: 24px; }
   .close p { font-size: 24px; line-height: 36px; color: var(--muted); max-width: 900px; }
 
+  /* Request form */
+  .score-form { margin-top: 40px; max-width: 720px; }
+  .field { margin-bottom: 20px; }
+  .field label { display: block; font-size: 16px; line-height: 24px; color: var(--muted); margin-bottom: 8px; }
+  .field input { width: 100%; height: 56px; padding: 0 20px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 16px; font: inherit; font-size: 18px; }
+  .field input::placeholder { color: var(--dim); }
+  .field input:focus { outline: 2px solid var(--green); outline-offset: 2px; border-color: var(--green); }
+  .field input[aria-invalid="true"] { border-color: #e5484d; }
+  main .close .field-error { margin-top: 6px; font-size: 15px; line-height: 22px; color: #ff6b6b; }
+  main .close .field-error:empty { display: none; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .score-form .cta-row { margin-top: 28px; }
+  button.btn { border: 0; font-family: inherit; cursor: pointer; }
+  button.btn:disabled { opacity: 0.6; cursor: wait; }
+  .form-status { margin-top: 20px !important; font-size: 18px !important; line-height: 27px !important; color: #ff6b6b !important; }
+  .form-status:empty { display: none; }
+  .form-status a { color: var(--text); text-decoration: underline; }
+  .form-thanks { margin-top: 40px; max-width: 720px; background: var(--card); border-radius: 16px; padding: 32px 36px; }
+  .form-thanks h3 { font-size: 28px; line-height: 38px; color: var(--text); }
+  .form-thanks p { margin-top: 8px !important; font-size: 20px !important; line-height: 30px !important; }
+  .form-thanks:focus { outline: none; }
+  @media (max-width: 809px) {
+    .score-form { margin-top: 28px; }
+    .form-thanks { padding: 24px; }
+    .form-thanks h3 { font-size: 22px; line-height: 30px; }
+    .form-thanks p { font-size: 18px !important; line-height: 27px !important; }
+  }
+
   @media (max-width: 809px) {
     :root { --side: 24px; }
 
@@ -157,13 +185,6 @@
     outline-offset: 4px;
   }
   .btn:hover { background: #3a3a3a; }
-  .request-fallback, main .close .request-fallback {
-    font-size: 16px;
-    line-height: 24px;
-    color: var(--muted);
-    max-width: 480px;
-  }
-  .request-fallback .email { color: var(--text); font-weight: 500; }
 
   .audience { border-top: 1px solid var(--line); }
   .audience p {
@@ -400,8 +421,7 @@
     <h1>Find out how easy your product is to use</h1>
     <p class="lead">Send me your product link and the one workflow you care about most. I'll send back a free usability score within 3 business days.</p>
     <div class="cta-row">
-      <a class="btn request-button" href="mailto:jon@jrbond.com?subject=Free%20usability%20score%20request&amp;body=Hi%20Jonathan%2C%0D%0A%0D%0AI%27d%20like%20a%20free%20predicted%20usability%20score.%0D%0A%0D%0AName%3A%20%0D%0AProduct%20URL%3A%20%0D%0AThe%20one%20workflow%20to%20score%3A%20">Request your free score</a>
-      <p class="request-fallback">Or write to <span class="email">jon@jrbond.com</span> and include your name, product URL and the one workflow to score.</p>
+      <a class="btn request-button" href="#request" data-focus-form>Request your free score</a>
     </div>
     <p class="note">The score is a prediction from 0 to 100. "Predicted" means an AI estimate, based on the System Usability Scale (SUS), that I review as a principal product designer. It is not a SUS score from your real users.</p>
   </div>
@@ -486,10 +506,35 @@
 
   <section class="close" id="request" data-design="final-cta">
     <h2>Request your free score</h2>
-    <p>Send me your name, your product URL and the one workflow you want scored. I'll send back your free predicted score within 3 business days.</p>
-    <div class="cta-row">
-      <a class="btn request-button" href="mailto:jon@jrbond.com?subject=Free%20usability%20score%20request&amp;body=Hi%20Jonathan%2C%0D%0A%0D%0AI%27d%20like%20a%20free%20predicted%20usability%20score.%0D%0A%0D%0AName%3A%20%0D%0AProduct%20URL%3A%20%0D%0AThe%20one%20workflow%20to%20score%3A%20">Request your free score</a>
-      <p class="request-fallback">Or write to <span class="email">jon@jrbond.com</span> and include your name, product URL and the one workflow to score.</p>
+    <p>Tell me your product URL and the one workflow you want scored. I'll send back your free predicted score within 3 business days.</p>
+    <form class="score-form" id="score-form" action="/api/score-request" method="post" novalidate>
+      <div class="field">
+        <label for="sf-url">Product URL</label>
+        <input id="sf-url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourproduct.com" maxlength="300" required aria-describedby="sf-url-err" />
+        <p class="field-error" id="sf-url-err"></p>
+      </div>
+      <div class="field">
+        <label for="sf-workflow">The one workflow to score</label>
+        <input id="sf-workflow" name="workflow" type="text" autocomplete="off" placeholder="sign up and create my first project" maxlength="200" required aria-describedby="sf-workflow-err" />
+        <p class="field-error" id="sf-workflow-err"></p>
+      </div>
+      <div class="field">
+        <label for="sf-email">Your email</label>
+        <input id="sf-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourproduct.com" maxlength="254" required aria-describedby="sf-email-err" />
+        <p class="field-error" id="sf-email-err"></p>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="sf-company">Company</label>
+        <input id="sf-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="cta-row">
+        <button class="btn request-button" type="submit">Request your free score</button>
+      </div>
+      <p class="form-status" id="sf-status" role="alert" aria-live="assertive"></p>
+    </form>
+    <div class="form-thanks" id="sf-thanks" tabindex="-1" hidden>
+      <h3>Thanks, your request is in.</h3>
+      <p>Your free predicted usability score will arrive in your inbox within 3 business days.</p>
     </div>
   </section>
 </main>
@@ -509,5 +554,70 @@
       <p class="copyright">© 2026 jrbond.com</p>
       <p class="built-note">This site was designed and built in code with Claude Code.</p>
     </footer>
+    <script>
+      (function () {
+        var form = document.getElementById("score-form");
+        if (!form) return;
+        var thanks = document.getElementById("sf-thanks");
+        var status = document.getElementById("sf-status");
+        var btn = form.querySelector('button[type="submit"]');
+        var hostRe = /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+        var emailRe = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
+        var fallback = 'Something went wrong sending your request. Please email me at <a href="mailto:jon@jrbond.com?subject=Free%20usability%20score%20request">jon@jrbond.com</a> with your product URL and the workflow to score.';
+        function normUrl(v) {
+          v = v.trim();
+          if (!v) return null;
+          if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+          try { var u = new URL(v); return hostRe.test(u.hostname) ? u.toString() : null; } catch (e) { return null; }
+        }
+        function setErr(name, msg) {
+          var input = form.elements[name];
+          var el = document.getElementById("sf-" + name + "-err");
+          el.textContent = msg || "";
+          if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+        }
+        function check() {
+          var errs = {};
+          var url = normUrl(form.elements.url.value);
+          if (!url) errs.url = "Enter your product's web address, like yourproduct.com.";
+          var wf = form.elements.workflow.value.replace(/\s+/g, " ").trim();
+          if (wf.length < 3) errs.workflow = "Tell me the one workflow to score.";
+          var em = form.elements.email.value.trim();
+          if (!emailRe.test(em)) errs.email = "Enter a valid email address.";
+          ["url", "workflow", "email"].forEach(function (n) { setErr(n, errs[n]); });
+          return { errs: errs, data: { url: url, workflow: wf, email: em, company: form.elements.company.value } };
+        }
+        document.querySelectorAll("[data-focus-form]").forEach(function (a) {
+          a.addEventListener("click", function () { setTimeout(function () { form.elements.url.focus({ preventScroll: true }); }, 400); });
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          status.innerHTML = "";
+          var r = check();
+          var first = ["url", "workflow", "email"].filter(function (n) { return r.errs[n]; })[0];
+          if (first) { form.elements[first].focus(); return; }
+          btn.disabled = true;
+          btn.textContent = "Sending...";
+          fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r.data) })
+            .then(function (res) { return res.json().catch(function () { return {}; }).then(function (j) { return { res: res, j: j }; }); })
+            .then(function (o) {
+              if (o.res.ok && o.j.ok) {
+                form.hidden = true;
+                thanks.hidden = false;
+                thanks.focus();
+                if (window.gtag) gtag("event", "usability_score_request");
+                return;
+              }
+              if (o.j && o.j.fields) {
+                Object.keys(o.j.fields).forEach(function (n) { setErr(n, o.j.fields[n]); });
+                return;
+              }
+              status.innerHTML = fallback;
+            })
+            .catch(function () { status.innerHTML = fallback; })
+            .then(function () { btn.disabled = false; btn.textContent = "Request your free score"; });
+        });
+      })();
+    </script>
   </body>
 </html>

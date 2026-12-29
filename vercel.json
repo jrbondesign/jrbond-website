@@ -8,6 +8,10 @@
     {
       "src": "framerusercontent.com/**/*",
       "use": "@vercel/static"
+    },
+    {
+      "src": "api/*.js",
+      "use": "@vercel/node"
     }
   ],
   "rewrites": [
@@ -36,7 +40,6 @@
       "destination": "/jrbond.com/$1"
     }
   ],
-
   "headers": [
     {
       "source": "/(.*)",
