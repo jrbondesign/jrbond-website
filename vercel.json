@@ -36,6 +36,10 @@
       "destination": "/jrbond.com/usability-score.html"
     },
     {
+      "source": "/api/score-request",
+      "destination": "/api/score-request.js"
+    },
+    {
       "source": "/(.*)",
       "destination": "/jrbond.com/$1"
     }
