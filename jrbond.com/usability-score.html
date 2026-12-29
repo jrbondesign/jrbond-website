@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- PLACEHOLDER: Wren to confirm page title and meta description. -->
-    <title>Free Usability Score for SaaS Teams | Jonathan Bond</title>
-    <meta name="description" content="Request a free AI predicted usability score for one workflow in your product, reviewed by Jonathan Bond, a principal product designer." />
+    <!-- COPY: metadata from Wren's draft, with Priya's edits. -->
+    <title>Free usability score for SaaS founders</title>
+    <meta name="description" content="Get a free usability score from 0 to 100 for your SaaS product. AI predicts the score, and Jonathan Bond, a principal product designer, reviews it." />
     <link rel="icon" href="/images/UW0H2OtQl7EdKLqyhQs26GI2Y.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Free Usability Score for SaaS Teams | Jonathan Bond" />
-    <meta property="og:description" content="Request a free AI predicted usability score for one workflow in your product, reviewed by Jonathan Bond, a principal product designer." />
+    <meta property="og:title" content="Free usability score for SaaS founders" />
+    <meta property="og:description" content="Get a free usability score from 0 to 100 for your SaaS product. AI predicts the score, and Jonathan Bond, a principal product designer, reviews it." />
     <!-- PLACEHOLDER: social image reuses the homepage image; replace if Dana provides a dedicated image. -->
     <meta property="og:image" content="https://jrbond.com/images/sugka9Y0KJVCSvGM8qQXDxsIO8.jpeg" />
     <meta property="og:url" content="https://jrbond.com/usability-score" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Free Usability Score for SaaS Teams | Jonathan Bond" />
-    <meta name="twitter:description" content="Request a free AI predicted usability score for one workflow in your product, reviewed by Jonathan Bond, a principal product designer." />
+    <meta name="twitter:title" content="Free usability score for SaaS founders" />
+    <meta name="twitter:description" content="Get a free usability score from 0 to 100 for your SaaS product. AI predicts the score, and Jonathan Bond, a principal product designer, reviews it." />
     <meta name="twitter:image" content="https://jrbond.com/images/sugka9Y0KJVCSvGM8qQXDxsIO8.jpeg" />
     <link rel="canonical" href="https://jrbond.com/usability-score" />
     <meta name="robots" content="max-image-preview:large" />
@@ -37,7 +37,8 @@
       rel="stylesheet"
     />
 
-    <!-- DESIGN: page shell uses the existing site styles. Apply Dana's approved desktop and phone mockup here. -->
+    <!-- DESIGN: page shell uses the existing site styles. Apply Dana's approved desktop and phone mockup here.
+         Each section has a data-design hook, and content slots have data-slot hooks. -->
     <style>
       /* Shared styles copied from the inline styles in /websites. */
       *,
@@ -293,9 +294,6 @@
         padding: 0;
         list-style: none;
       }
-      .grid.four {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
       .card {
         padding: 28px;
         background: var(--card);
@@ -366,8 +364,7 @@
         max-width: 760px;
       }
       @media (max-width: 980px) {
-        .grid,
-        .grid.four {
+        .grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         main > section:not(:first-child) {
@@ -419,8 +416,7 @@
         h2 {
           font-size: 30px;
         }
-        .grid,
-        .grid.four {
+        .grid {
           grid-template-columns: minmax(0, 1fr);
         }
         .card,
@@ -442,6 +438,66 @@
           align-items: flex-start;
         }
       }
+      .request-note {
+        flex-basis: 100%;
+        margin: 0;
+        max-width: 720px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .checklist {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .checklist li {
+        padding: 28px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        font-family: "Manrope", sans-serif;
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.35;
+      }
+      .after-list {
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      @media (max-width: 809px) {
+        .checklist {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .checklist li {
+          padding: 24px;
+        }
+      }
+      .before-list {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.55;
+        max-width: 760px;
+      }
+      #rescore .eyebrow {
+        letter-spacing: 0.02em;
+        text-transform: none;
+        font-size: 15px;
+      }
+      .grid.options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      @media (max-width: 809px) {
+        .grid.options-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
@@ -460,162 +516,176 @@
       <a class="contact-pill" href="/contact.html">Contact</a>
     </nav>
 
+    <!-- COPY: Wren's draft with Priya's proposed details, still pending Jonathan's review. -->
     <main>
       <!-- SECTION: hero -->
-      <header class="hero wrap" id="hero" aria-labelledby="hero-title">
-        <p class="eyebrow">Usability score</p>
-        <!-- PLACEHOLDER: hero headline and subhead adapted from the offer. Wren to write final copy. -->
-        <h1 id="hero-title">Get a free usability score for your product.</h1>
-        <p class="lede">
-          An AI predicted usability score, based on SUS and rated from 0 to 100, reviewed by Jonathan Bond, a principal product designer. Later, you can confirm the findings with your own users.
+      <header class="hero wrap" id="hero" data-design="hero" aria-labelledby="hero-title">
+        <p class="eyebrow" data-slot="eyebrow">Usability score</p>
+        <h1 id="hero-title" data-slot="heading">Find out how easy your product is to use</h1>
+        <p class="lede" data-slot="intro">
+          Send me your product link and the one workflow you care about most. I'll send back a free usability score within 3 business days.
         </p>
-        <div class="request">
-          <a class="request-button" href="mailto:jon@jrbond.com?subject=Free%20usability%20score%20request&amp;body=Hi%20Jonathan%2C%0D%0A%0D%0APlease%20send%20me%20a%20free%20usability%20score.%0D%0A%0D%0AName%3A%20%0D%0AProduct%20URL%3A%20%0D%0AThe%20one%20workflow%20to%20score%3A%20%0D%0A%0D%0AThanks">Request your free score</a>
+        <div class="request" data-slot="cta">
+          <a class="request-button" href="mailto:jon@jrbond.com?subject=Free%20usability%20score%20request&amp;body=Hi%20Jonathan%2C%0D%0A%0D%0AI%27d%20like%20a%20free%20predicted%20usability%20score.%0D%0A%0D%0AName%3A%20%0D%0AProduct%20URL%3A%20%0D%0AThe%20one%20workflow%20to%20score%3A%20">Request your free score</a>
           <p class="request-fallback">Or write to <span class="email">jon@jrbond.com</span> and include your name, product URL and the one workflow to score.</p>
+          <p class="request-note" data-slot="note">The score is a prediction from 0 to 100. &quot;Predicted&quot; means an AI estimate, based on the System Usability Scale (SUS), that I review as a principal product designer. It is not a SUS score from your real users.</p>
         </div>
       </header>
 
-      <!-- SECTION: what you get -->
-      <section class="wrap" id="what-you-get" aria-labelledby="what-you-get-title">
-        <div class="section-head">
-          <h2 id="what-you-get-title">What you get</h2>
-        </div>
-        <!-- PLACEHOLDER: Wren to confirm deliverable wording from the offer. -->
-        <div class="grid">
-          <article class="card">
-            <h3>A predicted score</h3>
-            <p>A predicted usability score out of 100 for the workflow you choose.</p>
-          </article>
-          <article class="card">
-            <h3>Friction points and fixes</h3>
-            <p>Three friction points, each with a real screenshot and one suggested fix, plus one thing the product does well.</p>
-          </article>
-          <article class="card">
-            <h3>A designer's review</h3>
-            <p>AI predicted, reviewed by me, not yet tested with your users.</p>
-          </article>
-        </div>
-      </section>
-
       <!-- SECTION: how it works -->
-      <section class="wrap" id="how-it-works" aria-labelledby="how-it-works-title">
+      <section class="wrap" id="how-it-works" data-design="how-it-works" aria-labelledby="how-it-works-title">
         <div class="section-head">
-          <h2 id="how-it-works-title">How it works</h2>
+          <h2 id="how-it-works-title" data-slot="heading">How it works</h2>
         </div>
-        <!-- PLACEHOLDER: Wren to write final steps. -->
         <ol class="grid">
           <li class="card">
             <span class="step-number" aria-hidden="true">1</span>
-            <h3>Send your product link</h3>
-            <p>Email your name, your product URL and the one workflow you want scored.</p>
+            <h3>Send your workflow.</h3>
+            <p>Email me your name, your product URL and the one workflow you want scored.</p>
           </li>
           <li class="card">
             <span class="step-number" aria-hidden="true">2</span>
-            <h3>I review that workflow</h3>
-            <p>I prepare an AI predicted usability score and review it as a principal product designer.</p>
+            <h3>I score it and review it.</h3>
+            <p>AI predicts a score from 0 to 100. Then I review it myself.</p>
           </li>
           <li class="card">
             <span class="step-number" aria-hidden="true">3</span>
-            <h3>Receive your free score</h3>
-            <p>I reply by email with your free predicted score. You decide whether to take a next step.</p>
+            <h3>You get your score.</h3>
+            <p>I send it back to you within 3 business days.</p>
           </li>
         </ol>
       </section>
 
-      <!-- SECTION: options -->
-      <section class="wrap" id="options" aria-labelledby="options-title">
+      <!-- SECTION: what you get -->
+      <section class="wrap" id="what-you-get" data-design="what-you-get" aria-labelledby="what-you-get-title">
         <div class="section-head">
-          <h2 id="options-title">Ways to go further</h2>
+          <h2 id="what-you-get-title" data-slot="heading">What you get</h2>
         </div>
-        <!-- PLACEHOLDER: pricing text mirrors the offer. Wren to confirm final wording. -->
-        <ul class="grid four">
+        <p class="before-list" data-slot="intro">With your free score, you get:</p>
+        <ul class="checklist" data-slot="list">
+          <li>Your predicted score from 0 to 100 for the one workflow you picked</li>
+          <li>The top 3 friction points, each with one fix</li>
+          <li>One thing the flow does well</li>
+          <li>A review by me, a principal product designer</li>
+        </ul>
+        <p class="after-list" data-slot="note">If you want more detail, the next steps are below.</p>
+      </section>
+
+      <!-- SECTION: options -->
+      <section class="wrap" id="options" data-design="options" aria-labelledby="options-title">
+        <div class="section-head">
+          <h2 id="options-title" data-slot="heading">Ways to go further</h2>
+        </div>
+        <ul class="grid options-grid">
           <li class="card">
-            <h3>Predicted score</h3>
+            <h3>Free predicted score</h3>
             <p class="price">Free</p>
-            <p>A first look at one workflow, reviewed by me.</p>
+            <p>Your score from 0 to 100 for one workflow, the top 3 friction points with fixes, and one thing the flow does well.</p>
           </li>
           <li class="card">
-            <h3>Reviewed report</h3>
+            <h3>Reviewed report with a short video</h3>
             <p class="price">$149 to $299</p>
-            <p>A designer reviewed report with video.</p>
+            <p>I review the workflow and walk you through what I found in a short video.</p>
           </li>
           <li class="card">
             <h3>Fix audit</h3>
             <p class="price">$500 to $1,500</p>
-            <p>A fix audit after the reviewed report.</p>
+            <p>You get a ranked fix plan for the scored flow, with annotated screens. We hold a working session with your team. I also send your users a short SUS survey to confirm the score, at no extra cost. After your fixes ship, I rescore the flow.</p>
           </li>
           <li class="card">
             <h3>Fractional work</h3>
-            <p>Fractional product design after the fix audit.</p>
+            <p>Ongoing product design help, scoped by the month.</p>
           </li>
         </ul>
       </section>
 
       <!-- SECTION: rescore -->
-      <section class="wrap" id="rescore" aria-labelledby="rescore-title">
+      <section class="wrap" id="rescore" data-design="rescore" aria-labelledby="rescore-title">
         <div class="section-head">
-          <h2 id="rescore-title">Before and after</h2>
+          <h2 id="rescore-title" data-slot="heading">Before and after</h2>
         </div>
-        <!-- PLACEHOLDER: rescore description; Wren to write final copy. -->
-        <div class="panel">
-          <p>After you make fixes, the same workflow can be scored again to compare the result with the first score.</p>
+        <p class="before-list" data-slot="intro">The fix audit includes a second score for the same workflow after your fixes ship, so you can see a before and after.</p>
+        <p class="eyebrow" data-slot="example-label">Example only. This shows how a rescore works, not a real result.</p>
+        <div class="grid options-grid" data-slot="before-after">
+          <article class="card">
+            <h3>Before fixes</h3>
+            <p>In this example, I score a SaaS onboarding flow and show where new users may get stuck.</p>
+          </article>
+          <article class="card">
+            <h3>After fixes</h3>
+            <p>In this example, your team ships its changes. I score the same flow again, and you compare the two scores.</p>
+          </article>
         </div>
+        <!-- DESIGN: optional slot for before and after visuals. -->
       </section>
 
       <!-- SECTION: who it's for -->
-      <section class="wrap" id="who-its-for" aria-labelledby="who-its-for-title">
+      <section class="wrap" id="who-its-for" data-design="audience" aria-labelledby="who-its-for-title">
         <div class="section-head">
-          <h2 id="who-its-for-title">Who it's for</h2>
+          <h2 id="who-its-for-title" data-slot="heading">Who it's for</h2>
         </div>
-        <!-- PLACEHOLDER: Wren to write final audience copy. -->
+        <!-- PLACEHOLDER: Wren's draft has no audience section. Copy adapted from the offer; Wren to write final audience copy. -->
         <div class="panel">
           <p>Founders and teams building small business software and CRM style SaaS products.</p>
         </div>
       </section>
 
       <!-- SECTION: about Jonathan -->
-      <section class="wrap" id="about-jonathan" aria-labelledby="about-jonathan-title">
+      <section class="wrap" id="about-jonathan" data-design="about" aria-labelledby="about-jonathan-title">
         <div class="section-head">
-          <h2 id="about-jonathan-title">Who reviews your product</h2>
+          <h2 id="about-jonathan-title" data-slot="heading">About Jonathan</h2>
         </div>
-        <!-- PLACEHOLDER: Wren to write final biography. -->
         <div class="panel">
-          <p>I'm Jonathan Bond, a principal product designer with 14+ years of experience and a 3x ADPList Super Mentor, ranked in the Top 1%.</p>
+          <p>I'm Jonathan Bond, a principal product designer with 14+ years of experience. I care about making complex systems feel simple, so people can focus on their work.</p>
           <a class="text-link" href="/about.html">More about Jonathan</a>
         </div>
       </section>
 
       <!-- SECTION: FAQ -->
-      <section class="wrap" id="faq" aria-labelledby="faq-title">
+      <section class="wrap" id="faq" data-design="faq" aria-labelledby="faq-title">
         <div class="section-head">
-          <h2 id="faq-title">Frequently asked questions</h2>
+          <h2 id="faq-title" data-slot="heading">Frequently asked questions</h2>
         </div>
-        <!-- PLACEHOLDER: FAQ drafted for the page shell. Wren to write final questions and answers. -->
         <div class="faq">
           <details open>
-            <summary>Is the first score free?</summary>
-            <p>Yes. The first AI predicted score, reviewed by me, is free. A designer reviewed report with video, a fix audit and fractional work are optional next steps.</p>
+            <summary>What does &quot;predicted&quot; mean?</summary>
+            <p>It means an AI estimate, based on the System Usability Scale (SUS), that I review as a principal product designer. It is not a SUS score from your real users.</p>
           </details>
           <details>
-            <summary>What should I send?</summary>
-            <p>Send your name, your product URL and the one workflow you want scored.</p>
+            <summary>What is the System Usability Scale?</summary>
+            <p>The System Usability Scale (SUS) is a common way to score how easy a product is to use, from 0 to 100.</p>
           </details>
           <details>
-            <summary>Is the predicted score the same as testing with users?</summary>
-            <p>No. The predicted score is based on the System Usability Scale (SUS). It is AI predicted and reviewed by me, and it is not a substitute for testing with your own users.</p>
+            <summary>Is the score really free?</summary>
+            <p>Yes. The predicted score is free. The reviewed report, the fix audit and fractional work are paid.</p>
+          </details>
+          <details>
+            <summary>How long does the free score take?</summary>
+            <p>I send it back within 3 business days.</p>
+          </details>
+          <details>
+            <summary>Which workflow should I send?</summary>
+            <p>Pick the one that matters most to you. If you want to check your SaaS onboarding usability, send the flow from sign up to a new user's first task.</p>
+          </details>
+          <details>
+            <summary>Will you check the score with my users?</summary>
+            <p>Yes, in the fix audit. I send your users a short SUS survey at no extra cost. The free score is not a test with your users.</p>
+          </details>
+          <details>
+            <summary>How do I request a score?</summary>
+            <p>Click &quot;Request your free score.&quot; It opens an email to me with a few prompts to fill in.</p>
           </details>
         </div>
       </section>
 
       <!-- SECTION: final call to action -->
-      <section class="wrap" id="request" aria-labelledby="request-title">
+      <section class="wrap" id="request" data-design="final-cta" aria-labelledby="request-title">
         <div class="section-head">
-          <h2 id="request-title">Send me one workflow to score</h2>
-          <!-- PLACEHOLDER: Wren to write final call to action. -->
-          <p class="section-note">Tell me what to look at and I'll send back a free predicted score.</p>
+          <h2 id="request-title" data-slot="heading">Request your free score</h2>
+          <p class="section-note" data-slot="intro">Send me your name, your product URL and the one workflow you want scored. I'll send back your free predicted score within 3 business days.</p>
         </div>
-        <div class="request">
-          <a class="request-button" href="mailto:jon@jrbond.com?subject=Free%20usability%20score%20request&amp;body=Hi%20Jonathan%2C%0D%0A%0D%0APlease%20send%20me%20a%20free%20usability%20score.%0D%0A%0D%0AName%3A%20%0D%0AProduct%20URL%3A%20%0D%0AThe%20one%20workflow%20to%20score%3A%20%0D%0A%0D%0AThanks">Request your free score</a>
+        <div class="request" data-slot="cta">
+          <a class="request-button" href="mailto:jon@jrbond.com?subject=Free%20usability%20score%20request&amp;body=Hi%20Jonathan%2C%0D%0A%0D%0AI%27d%20like%20a%20free%20predicted%20usability%20score.%0D%0A%0D%0AName%3A%20%0D%0AProduct%20URL%3A%20%0D%0AThe%20one%20workflow%20to%20score%3A%20">Request your free score</a>
           <p class="request-fallback">Or write to <span class="email">jon@jrbond.com</span> and include your name, product URL and the one workflow to score.</p>
         </div>
       </section>
