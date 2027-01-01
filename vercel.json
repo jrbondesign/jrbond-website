@@ -8,6 +8,10 @@
     {
       "src": "framerusercontent.com/**/*",
       "use": "@vercel/static"
+    },
+    {
+      "src": "api/*.js",
+      "use": "@vercel/node"
     }
   ],
   "rewrites": [
@@ -60,11 +64,22 @@
       "destination": "/jrbond.com/websites.html"
     },
     {
+      "source": "/usability-score",
+      "destination": "/jrbond.com/usability-score.html"
+    },
+    {
+      "source": "/usability-score/",
+      "destination": "/jrbond.com/usability-score.html"
+    },
+    {
+      "source": "/api/score-request",
+      "destination": "/api/score-request.js"
+    },
+    {
       "source": "/(.*)",
       "destination": "/jrbond.com/$1"
     }
   ],
-
   "headers": [
     {
       "source": "/(.*)",
