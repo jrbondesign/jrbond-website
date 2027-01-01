@@ -1,15 +1,19 @@
 /* Shared mobile navigation. Desktop navigation is unchanged. */
 #jb-mobile-header,
-#jb-mobile-menu,
-.nav-toggle {
+#jb-mobile-menu {
   display: none;
 }
 
 @media (max-width: 809.98px) {
+  /* Safe closed state even if mobile-nav.js fails to load. */
+  nav.framer-Hy2vK[data-framer-name="Mobile/Closed"] .framer-1pq9hmf,
+  nav.framer-Hy2vK.framer-v-1rkpzad .framer-1pq9hmf {
+    display: none !important;
+  }
+
   html.jb-shared-nav nav.framer-Hy2vK,
   html.jb-shared-nav [class*="-container"]:has(> nav.framer-Hy2vK),
-  html.jb-shared-nav nav.nav,
-  .nav-toggle {
+  html.jb-shared-nav nav.nav {
     display: none !important;
   }
 

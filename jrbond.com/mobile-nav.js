@@ -6,6 +6,7 @@
   var saved = null;
   var inertElements = [];
   var observer = null;
+  var lastMenuFocus = null;
 
   var hamburger = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1 5h22M1 12h22M1 19h22"/></svg>';
   var closeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M21 3L3 21"/></svg>';
@@ -134,6 +135,8 @@
     if (isOpen || !media.matches) return;
     isOpen = true;
     saved = { x: window.scrollX, y: window.scrollY, styles: [] };
+    lastHash = window.location.hash;
+    lastMenuFocus = toggle;
     overlay.hidden = false;
     overlay.scrollTop = 0;
     toggle.setAttribute("aria-expanded", "true");
@@ -164,6 +167,7 @@
 
     var state = saved;
     saved = null;
+    lastMenuFocus = null;
     state.styles.reverse().forEach(function (s) {
       if (s.value) s.el.style.setProperty(s.property, s.value, s.priority);
       else s.el.style.removeProperty(s.property);
@@ -195,23 +199,99 @@
     if (!isOpen) return;
     if (!header.contains(event.target) && !overlay.contains(event.target)) {
       toggle.focus({ preventScroll: true });
+    } else {
+      lastMenuFocus = event.target;
     }
   });
 
-  function sync() {
-    if (media.matches) {
-      build();
-    } else if (isOpen) {
-      var focusInside = header.contains(document.activeElement) || overlay.contains(document.activeElement);
-      closeMenu(false);
-      if (focusInside) {
-        var desktopLink = Array.prototype.filter.call(document.querySelectorAll("nav a[href]"), function (a) {
-          return a.getClientRects().length > 0;
-        })[0];
-        if (desktopLink) desktopLink.focus({ preventScroll: true });
-      }
+  function normalize(href) {
+    try {
+      var u = new URL(href, window.location.href);
+      if (u.origin !== window.location.origin) return u.href;
+      var path = u.pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/$/, "");
+      return path || "/";
+    } catch (e) {
+      return href;
     }
   }
+
+  function desktopLinks() {
+    return Array.prototype.filter.call(document.querySelectorAll("nav a[href]"), function (a) {
+      if (header.contains(a) || overlay.contains(a)) return false;
+      var s = getComputedStyle(a);
+      return a.getClientRects().length > 0 && a.getBoundingClientRect().width > 0 &&
+        s.visibility !== "hidden" && !a.closest("[inert]");
+    });
+  }
+
+  var desktopTransition = 0;
+
+  function focusDesktop(previous) {
+    var links = desktopLinks();
+    if (!links.length) return false;
+    var target = null;
+    if (previous && previous.tagName === "A") {
+      var wanted = normalize(previous.href);
+      target = links.filter(function (a) { return normalize(a.href) === wanted; })[0] || null;
+    }
+    target = target || links[0];
+    target.focus({ preventScroll: true });
+    return document.activeElement === target;
+  }
+
+  function sync() {
+    if (media.matches) {
+      desktopTransition += 1;
+      build();
+    } else if (isOpen) {
+      var active = document.activeElement;
+      var previous = (header.contains(active) || overlay.contains(active)) ? active : lastMenuFocus;
+      closeMenu(false);
+      focusDesktop(previous);
+
+      /* Framer renders its desktop navigation shortly after the breakpoint changes. */
+      var transition = ++desktopTransition;
+      var attempts = 0;
+      function restore() {
+        if (transition !== desktopTransition || media.matches || isOpen) return;
+        attempts += 1;
+        var current = document.activeElement;
+        var lost = !current || current === document.body || !current.isConnected ||
+          !current.getClientRects().length;
+        if (lost) focusDesktop(previous);
+
+        if (attempts < 20) {
+          window.setTimeout(restore, 50);
+        } else if (!document.activeElement || document.activeElement === document.body) {
+          var main = document.querySelector("main, #main");
+          if (main) {
+            if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+            main.focus({ preventScroll: true });
+          }
+        }
+      }
+      window.setTimeout(restore, 50);
+    }
+  }
+
+  /* Close before the AI projects router renders the destination page. */
+  var lastHash = window.location.hash;
+  function onHistoryChange(event) {
+    if (!isOpen) {
+      lastHash = window.location.hash;
+      return;
+    }
+    if (window.location.hash === lastHash) return;
+    lastHash = window.location.hash;
+    if (/\/work\/ph-0b06105b(\.html)?$/.test(window.location.pathname)) {
+      /* The AI projects router starts each view at the top. */
+      saved.x = 0;
+      saved.y = 0;
+    }
+    closeMenu();
+  }
+  window.addEventListener("popstate", onHistoryChange, true);
+  window.addEventListener("hashchange", onHistoryChange, true);
 
   function init() {
     sync();
