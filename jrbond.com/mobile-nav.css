@@ -1,0 +1,220 @@
+/* Shared mobile navigation. Desktop navigation is unchanged. */
+#jb-mobile-header,
+#jb-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 809.98px) {
+  /* Safe closed state even if mobile-nav.js fails to load. */
+  nav.framer-Hy2vK[data-framer-name="Mobile/Closed"] .framer-1pq9hmf,
+  nav.framer-Hy2vK.framer-v-1rkpzad .framer-1pq9hmf {
+    display: none !important;
+  }
+
+  html.jb-shared-nav nav.framer-Hy2vK,
+  html.jb-shared-nav [class*="-container"]:has(> nav.framer-Hy2vK),
+  html.jb-shared-nav nav.nav {
+    display: none !important;
+  }
+
+  #jb-mobile-header,
+  #jb-mobile-menu,
+  #jb-mobile-header *,
+  #jb-mobile-menu * {
+    box-sizing: border-box;
+  }
+
+  #jb-mobile-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2147483001;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 80px;
+    margin: 0;
+    padding: 0 24px;
+    background: #0f0f0f;
+    color: #f5f6f7;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  #jb-mobile-header a,
+  #jb-mobile-menu a {
+    margin: 0;
+    text-decoration: none;
+    outline-offset: 2px;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  #jb-mobile-header .jb-mobile-brand {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    font-family: Manrope, sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+    color: #f5f6f7;
+  }
+
+  #jb-mobile-header .jb-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: 0 -10px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #f5f6f7;
+    cursor: pointer;
+  }
+
+  #jb-mobile-header .jb-mobile-toggle svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+
+  #jb-mobile-menu:not([hidden]) {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2147483000;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    margin: 0;
+    padding: 112px 24px calc(32px + env(safe-area-inset-bottom, 0px));
+    background: #0f0f0f;
+    color: #f5f6f7;
+    opacity: 1;
+    visibility: visible;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #jb-mobile-menu .jb-mobile-links {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  #jb-mobile-menu .jb-mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: Manrope, sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 40px;
+    letter-spacing: -.02em;
+    color: #999999;
+    text-align: left;
+  }
+
+  #jb-mobile-menu .jb-mobile-link[aria-current="page"] {
+    color: #f5f6f7;
+  }
+
+  #jb-mobile-menu .jb-mobile-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #009623;
+    flex: none;
+  }
+
+  #jb-mobile-menu .jb-mobile-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  #jb-mobile-menu .jb-mobile-contact {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    margin: 24px 0 0;
+    padding: 14px 24px;
+    background: #2e2e2e;
+    border-radius: 32px;
+    font-family: Inter, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #f5f6f7;
+    text-align: center;
+  }
+
+  #jb-mobile-menu .jb-mobile-social {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+    margin: auto 0 0;
+    padding: 24px 0 0;
+  }
+
+  #jb-mobile-menu .jb-mobile-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 18px;
+    background: #1f1e1e;
+    border-radius: 99px;
+    font-family: Inter, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: normal;
+    color: #f5f6f7;
+  }
+
+  #jb-mobile-header a:focus-visible,
+  #jb-mobile-header button:focus-visible,
+  #jb-mobile-menu a:focus-visible {
+    outline: 2px solid #f5f6f7;
+    outline-offset: 2px;
+  }
+}

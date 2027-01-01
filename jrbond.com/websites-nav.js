@@ -9,16 +9,7 @@
     style.textContent =
       "nav .framer-1pq9hmf{flex-wrap:nowrap}" +
       "@media (max-width:1199px){nav.framer-Hy2vK .framer-1pq9hmf{gap:28px!important}}" +
-      "a[data-websites-nav] p,a[data-websites-nav]{white-space:nowrap}" +
-      /* Keep the Framer mobile menu closed until the hamburger opens it. */
-      "@media (max-width:809px){" +
-      'nav[data-framer-name="Mobile/Closed"] .framer-1pq9hmf,' +
-      "nav.framer-v-1rkpzad .framer-1pq9hmf{display:none!important}" +
-      'nav[data-framer-name="Mobile/Closed"],' +
-      "nav.framer-v-1rkpzad.framer-1i6ukx5{height:auto!important;overflow:visible!important}" +
-      'nav[data-framer-name="Mobile/Opened"] .framer-1pq9hmf,' +
-      "nav.framer-v-18ybyce .framer-1pq9hmf{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:16px!important;width:100%!important;max-width:100%!important}" +
-      "}";
+      "a[data-websites-nav] p,a[data-websites-nav]{white-space:nowrap}";
     document.head.appendChild(style);
   }
 
@@ -93,9 +84,8 @@
     }, 250);
   }
 
-  /* Style the closed menu immediately, but wait to mutate nav markup until
-     Framer has hydrated so React does not hit a mismatch. */
-  ensureStyle();
+  /* Wait to mutate nav markup until Framer has hydrated so React does not
+     hit a mismatch. Closed-menu styling lives in /mobile-nav.css. */
   function afterHydration() {
     var tries = 0;
     var timer = setInterval(function () {
