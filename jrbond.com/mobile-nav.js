@@ -1,287 +1,234 @@
- /* Mobile menu toggle for custom pages, plus accessible Framer hamburger state. */
+/* Shared mobile header and full screen menu for every page type. */
 (function () {
-  var MOBILE = "(max-width: 809.98px)";
+  var media = window.matchMedia("(max-width: 809.98px)");
+  var header, overlay, toggle, brand;
+  var isOpen = false;
+  var saved = null;
+  var inertElements = [];
   var observer = null;
 
-  function isMobile() {
-    return window.matchMedia(MOBILE).matches;
+  var hamburger = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1 5h22M1 12h22M1 19h22"/></svg>';
+  var closeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M21 3L3 21"/></svg>';
+
+  function section() {
+    var path = window.location.pathname.replace(/^\/jrbond\.com(?=\/|$)/, "").replace(/\/$/, "");
+    if (path === "" || path === "/index.html" || path === "/index" || path === "/contact.html" || path === "/contact") return "";
+    if (path === "/websites" || path === "/websites.html") return "Websites";
+    if (path === "/about.html" || path === "/about") return "About";
+    if (path === "/work.html" || path === "/work" ||
+        path.indexOf("/work/") === 0 ||
+        /^\/(one-signup-tool-three-products|boosting-revenue|strategic-product-leadership-churn-reduction|Revitalizing-The-Contact-Record-UX)(\.html)?$/.test(path)) return "Work";
+    return "";
   }
 
-  function setAttr(el, name, value) {
-    if (el && el.getAttribute(name) !== value) el.setAttribute(name, value);
+  function link(label, href, className) {
+    var a = document.createElement("a");
+    a.href = href;
+    a.className = className;
+    a.textContent = label;
+    return a;
   }
 
-  function setExpanded(button, open, controls) {
-    if (!button) return;
-    setAttr(button, "aria-expanded", open ? "true" : "false");
-    setAttr(button, "aria-label", open ? "Close menu" : "Open menu");
-    if (controls) {
-      setAttr(controls, "id", controls.id || "framer-mobile-nav-links");
-      setAttr(button, "aria-controls", controls.id);
+  function build() {
+    if (header || !document.body) return;
+    if (!document.querySelector("nav.nav, nav.framer-Hy2vK") && !document.getElementById("main")) return;
+
+    header = document.createElement("header");
+    header.id = "jb-mobile-header";
+    brand = link("Jonathan Bond", "/", "jb-mobile-brand");
+    toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "jb-mobile-toggle";
+    toggle.setAttribute("aria-label", "Open menu");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "jb-mobile-menu");
+    toggle.innerHTML = hamburger;
+    header.appendChild(brand);
+    header.appendChild(toggle);
+
+    overlay = document.createElement("nav");
+    overlay.id = "jb-mobile-menu";
+    overlay.setAttribute("aria-label", "Main");
+    overlay.hidden = true;
+
+    var list = document.createElement("div");
+    list.className = "jb-mobile-links";
+    var current = section();
+    [["Work", "/work.html"], ["Websites", "/websites"], ["About", "/about.html"]].forEach(function (item) {
+      var a = link("", item[1], "jb-mobile-link");
+      var text = document.createElement("span");
+      text.textContent = item[0];
+      a.appendChild(text);
+      if (item[0] === current) {
+        a.setAttribute("aria-current", "page");
+        var dot = document.createElement("span");
+        dot.className = "jb-mobile-dot";
+        dot.setAttribute("aria-hidden", "true");
+        var sr = document.createElement("span");
+        sr.className = "jb-mobile-sr";
+        sr.textContent = " (current page)";
+        a.appendChild(dot);
+        a.appendChild(sr);
+      }
+      list.appendChild(a);
+    });
+    overlay.appendChild(list);
+    overlay.appendChild(link("Contact", "/contact.html", "jb-mobile-contact"));
+
+    var social = document.createElement("div");
+    social.className = "jb-mobile-social";
+    [
+      ["ADPList", "https://adplist.org/mentors/jonathan-bond"],
+      ["X", "https://x.com/jrbond"],
+      ["LinkedIn", "https://www.linkedin.com/in/jbond/"]
+    ].forEach(function (item) {
+      var a = link(item[0], item[1], "jb-mobile-social-link");
+      a.target = "_blank";
+      a.rel = "noopener";
+      social.appendChild(a);
+    });
+    overlay.appendChild(social);
+
+    document.body.insertBefore(header, document.body.firstChild);
+    document.body.appendChild(overlay);
+    document.documentElement.classList.add("jb-shared-nav");
+
+    toggle.addEventListener("click", function () {
+      if (isOpen) closeMenu();
+      else openMenu();
+    });
+
+    function onLink(event) {
+      var a = event.target.closest && event.target.closest("a");
+      if (!a || !isOpen) return;
+      closeMenu();
     }
+    overlay.addEventListener("click", onLink);
+    brand.addEventListener("click", onLink);
   }
 
-  function framerNav() {
-    var navs = document.querySelectorAll('nav.framer-Hy2vK[data-framer-name^="Mobile"]');
-    for (var i = 0; i < navs.length; i++) {
-      if (navs[i].getClientRects().length) return navs[i];
-    }
-    return null;
+  function focusable() {
+    return [brand, toggle].concat(Array.prototype.slice.call(overlay.querySelectorAll("a[href], button:not([disabled])")));
   }
 
-  function activateFramer(icon) {
-    if (!icon) return;
-    /* Framer listens for pointer gestures, not just a synthetic click. */
-    var target = icon.querySelector("svg") || icon;
-    var r = icon.getBoundingClientRect();
-    var x = r.left + r.width / 2;
-    var y = r.top + r.height / 2;
-    ["pointerdown", "mousedown", "pointerup", "mouseup", "click"].forEach(function (type) {
-      var isPointer = type.indexOf("pointer") === 0;
-      var EventType = isPointer && window.PointerEvent ? window.PointerEvent : window.MouseEvent;
-      target.dispatchEvent(new EventType(type, {
-        bubbles: true,
-        cancelable: true,
-        composed: true,
-        view: window,
-        clientX: x,
-        clientY: y,
-        button: 0,
-        buttons: type === "pointerdown" || type === "mousedown" ? 1 : 0,
-        pointerId: 1,
-        pointerType: "mouse",
-        isPrimary: true
-      }));
+  function makeInert() {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === header || el === overlay) return;
+      if (el.hasAttribute("inert")) return;
+      el.setAttribute("inert", "");
+      inertElements.push(el);
     });
   }
 
-  function closeCustomNav(nav) {
-    if (!nav) return;
-    nav.classList.remove("is-open");
-    setExpanded(nav.querySelector(".nav-toggle"), false);
-  }
-
-  function ensureCustomToggle(nav) {
-    if (!nav || nav.classList.contains("framer-Hy2vK")) return;
-    var links = nav.querySelector(".links");
-    if (links && !links.id) links.id = "site-nav-links";
-
-    var button = nav.querySelector(".nav-toggle");
-    if (!button) {
-      button = document.createElement("button");
-      button.type = "button";
-      button.className = "nav-toggle";
-      button.setAttribute("aria-controls", links ? links.id : "site-nav-links");
-      button.innerHTML = '<span></span><span></span><span></span>';
-      nav.appendChild(button);
-    }
-    setExpanded(button, nav.classList.contains("is-open"));
-
-    if (button.getAttribute("data-nav-bound") !== "true") {
-      button.setAttribute("data-nav-bound", "true");
-      button.addEventListener("click", function () {
-        var open = !nav.classList.contains("is-open");
-        nav.classList.toggle("is-open", open);
-        setExpanded(button, open);
-      });
-    }
-  }
-
-  function syncFramerToggle() {
-    var nav = framerNav();
-    if (!nav) return;
-    var open = nav.getAttribute("data-framer-name") === "Mobile/Opened";
-    var icon = nav.querySelector(".framer-mq7kqo-container");
-    if (!icon) return;
-    setAttr(icon, "role", "button");
-    setAttr(icon, "tabindex", "0");
-    setExpanded(icon, open, nav.querySelector(".framer-1pq9hmf"));
-  }
-
-  function openMenus() {
-    var menus = [];
-    if (!isMobile()) return menus;
-    var f = framerNav();
-    if (f && f.getAttribute("data-framer-name") === "Mobile/Opened") {
-      menus.push({
-        nav: f,
-        button: f.querySelector(".framer-mq7kqo-container"),
-        close: function () { activateFramer(f.querySelector(".framer-mq7kqo-container")); },
-        focusBack: function () {
-          var n = framerNav();
-          var b = n && n.querySelector(".framer-mq7kqo-container");
-          if (b) b.focus({ preventScroll: true });
-        }
-      });
-    }
-    document.querySelectorAll("nav.nav.is-open").forEach(function (nav) {
-      menus.push({
-        nav: nav,
-        button: nav.querySelector(".nav-toggle"),
-        close: function () { closeCustomNav(nav); },
-        focusBack: function () {
-          var b = nav.querySelector(".nav-toggle");
-          if (b) b.focus({ preventScroll: true });
-        }
-      });
+  function remember(el, property, value) {
+    saved.styles.push({
+      el: el,
+      property: property,
+      value: el.style.getPropertyValue(property),
+      priority: el.style.getPropertyPriority(property)
     });
-    return menus;
+    el.style.setProperty(property, value, "important");
   }
 
-  function focusable(menu) {
-    var items = [];
-    if (menu.button) items.push(menu.button);
-    menu.nav.querySelectorAll("a[href], button, [tabindex]").forEach(function (el) {
-      if (el === menu.button || el.disabled) return;
-      if (el.tagName !== "A" && el.tagName !== "BUTTON") return;
-      if (!el.getClientRects().length || getComputedStyle(el).visibility === "hidden") return;
-      if (menu.nav.classList.contains("framer-Hy2vK") && el.closest(".framer-qn7a1s")) return;
-      if (el.classList.contains("logo")) return;
-      items.push(el);
+  function openMenu() {
+    if (isOpen || !media.matches) return;
+    isOpen = true;
+    saved = { x: window.scrollX, y: window.scrollY, styles: [] };
+    overlay.hidden = false;
+    overlay.scrollTop = 0;
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close menu");
+    toggle.innerHTML = closeIcon;
+
+    remember(document.documentElement, "overflow", "hidden");
+    remember(document.body, "overflow", "hidden");
+    remember(document.body, "position", "fixed");
+    remember(document.body, "top", -saved.y + "px");
+    remember(document.body, "left", -saved.x + "px");
+    remember(document.body, "width", "100%");
+
+    makeInert();
+    toggle.focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    if (!isOpen) return;
+    isOpen = false;
+    overlay.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open menu");
+    toggle.innerHTML = hamburger;
+
+    inertElements.forEach(function (el) { el.removeAttribute("inert"); });
+    inertElements = [];
+
+    var state = saved;
+    saved = null;
+    state.styles.reverse().forEach(function (s) {
+      if (s.value) s.el.style.setProperty(s.property, s.value, s.priority);
+      else s.el.style.removeProperty(s.property);
     });
-    return items;
+    window.scrollTo({ left: state.x, top: state.y, behavior: "instant" });
+    if (returnFocus !== false) toggle.focus({ preventScroll: true });
   }
 
   document.addEventListener("keydown", function (event) {
-    if (!isMobile()) return;
-    var menu = openMenus()[0];
-
-    if (event.key === "Escape" && menu) {
-      event.preventDefault();
-      menu.close();
-      menu.focusBack();
-      window.setTimeout(function () { pass(); menu.focusBack(); }, 100);
-      window.setTimeout(function () {
-        pass();
-        if (!openMenus().length && document.activeElement === document.body) menu.focusBack();
-      }, 500);
-      return;
-    }
-
-    var icon = event.target.closest && event.target.closest("nav.framer-Hy2vK .framer-mq7kqo-container");
-    if (icon && event.target === icon && (event.key === "Enter" || event.key === " " || event.key === "Spacebar")) {
+    if (!isOpen) return;
+    if (event.key === "Escape" || event.key === "Esc") {
       event.preventDefault();
       event.stopPropagation();
-      if (!event.repeat) {
-        activateFramer(icon);
-        [100, 500].forEach(function (delay) {
-          window.setTimeout(function () {
-            pass();
-            var n = framerNav();
-            var b = n && n.querySelector(".framer-mq7kqo-container");
-            if (b && (document.activeElement === document.body || !document.activeElement.isConnected)) {
-              b.focus({ preventScroll: true });
-            }
-          }, delay);
-        });
-      }
+      closeMenu();
       return;
     }
-
-    if (event.key === "Tab" && menu) {
-      var items = focusable(menu);
-      if (!items.length) return;
-      event.preventDefault();
+    if (event.key === "Tab") {
+      var items = focusable();
       var index = items.indexOf(document.activeElement);
       var next;
       if (event.shiftKey) next = index <= 0 ? items.length - 1 : index - 1;
       else next = index === -1 || index === items.length - 1 ? 0 : index + 1;
+      event.preventDefault();
       items[next].focus();
     }
   }, true);
 
   document.addEventListener("focusin", function (event) {
-    var menu = openMenus()[0];
-    if (!menu || menu.nav.contains(event.target)) return;
-    var items = focusable(menu);
-    if (items.length) items[0].focus({ preventScroll: true });
+    if (!isOpen) return;
+    if (!header.contains(event.target) && !overlay.contains(event.target)) {
+      toggle.focus({ preventScroll: true });
+    }
   });
 
-  /* The invisible area around the Framer icon is larger than the icon itself.
-     Forward real pointer events there to the inner icon that Framer listens to. */
-  ["pointerdown", "mousedown", "pointerup", "mouseup", "click"].forEach(function (type) {
-    document.addEventListener(type, function (event) {
-      if (!event.isTrusted || !isMobile()) return;
-      var icon = event.target;
-      if (!icon || !icon.matches || !icon.matches('nav.framer-Hy2vK[data-framer-name^="Mobile"] .framer-mq7kqo-container')) return;
-      var target = icon.querySelector("svg");
-      if (!target) return;
-      event.stopImmediatePropagation();
-      if (type === "click") event.preventDefault();
-      var isPointer = type.indexOf("pointer") === 0;
-      var EventType = isPointer && window.PointerEvent ? window.PointerEvent : window.MouseEvent;
-      target.dispatchEvent(new EventType(type, {
-        bubbles: true,
-        cancelable: true,
-        composed: true,
-        view: window,
-        clientX: event.clientX,
-        clientY: event.clientY,
-        screenX: event.screenX,
-        screenY: event.screenY,
-        button: event.button,
-        buttons: event.buttons,
-        pointerId: isPointer ? event.pointerId : 1,
-        pointerType: isPointer ? event.pointerType : "mouse",
-        isPrimary: isPointer ? event.isPrimary : true
-      }));
-    }, true);
-  });
-
-  document.addEventListener("click", function (event) {
-    if (!isMobile()) return;
-    document.querySelectorAll("nav.nav.is-open").forEach(function (nav) {
-      var link = event.target.closest && event.target.closest("a");
-      if (!nav.contains(event.target) || (link && nav.contains(link))) closeCustomNav(nav);
-    });
-    var f = framerNav();
-    if (f && f.getAttribute("data-framer-name") === "Mobile/Opened") {
-      var flink = event.target.closest && event.target.closest("a");
-      if (flink && f.contains(flink)) {
-        activateFramer(f.querySelector(".framer-mq7kqo-container"));
-      } else if (event.isTrusted && event.target.isConnected && !f.contains(event.target)) {
-        activateFramer(f.querySelector(".framer-mq7kqo-container"));
+  function sync() {
+    if (media.matches) {
+      build();
+    } else if (isOpen) {
+      var focusInside = header.contains(document.activeElement) || overlay.contains(document.activeElement);
+      closeMenu(false);
+      if (focusInside) {
+        var desktopLink = Array.prototype.filter.call(document.querySelectorAll("nav a[href]"), function (a) {
+          return a.getClientRects().length > 0;
+        })[0];
+        if (desktopLink) desktopLink.focus({ preventScroll: true });
       }
     }
-  });
-
-  function pass() {
-    document.querySelectorAll("nav.nav").forEach(ensureCustomToggle);
-    if (!isMobile()) {
-      document.querySelectorAll("nav.nav.is-open").forEach(closeCustomNav);
-      return;
-    }
-    syncFramerToggle();
   }
 
-  function observe() {
-    if (observer || !document.documentElement) return;
-    var scheduled = false;
-    observer = new MutationObserver(function (records) {
-      if (scheduled || !isMobile()) return;
-      scheduled = true;
-      window.requestAnimationFrame(function () {
-        scheduled = false;
-        pass();
-      });
+  function init() {
+    sync();
+    if (media.addEventListener) media.addEventListener("change", sync);
+    else media.addListener(sync);
+    window.addEventListener("resize", sync);
+    observer = new MutationObserver(function () {
+      if (isOpen) makeInert();
+      else if (!header && media.matches) build();
     });
-    observer.observe(document.documentElement, {
-      subtree: true,
-      childList: true,
-      attributes: true,
-      attributeFilter: ["data-framer-name", "aria-expanded", "class", "role", "tabindex", "aria-label"]
+    observer.observe(document.body, { childList: true });
+    window.addEventListener("pageshow", function () {
+      if (isOpen) closeMenu();
+      sync();
     });
   }
 
-  pass();
-  observe();
-  document.addEventListener("DOMContentLoaded", function () { pass(); observe(); });
-  window.addEventListener("load", pass);
-  window.addEventListener("resize", pass);
-  var tries = 0;
-  var timer = setInterval(function () {
-    tries += 1;
-    pass();
-    if (tries > 80) clearInterval(timer);
-  }, 250);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
